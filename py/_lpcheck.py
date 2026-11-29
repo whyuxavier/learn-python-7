@@ -95,6 +95,19 @@ def run(payload):
     return json.dumps(out, ensure_ascii=False)
 
 
+def syntax(src):
+    """Перевіряє лише запис програми (для віконних програм і turtle): '' — помилок немає."""
+    try:
+        compile(str(src), '<учень>', 'exec')
+        return ''
+    except SyntaxError as e:
+        try:
+            t, h = _lp.explain(e)
+        except Exception:
+            t, h = 'Помилка запису', ''
+        return ('Рядок %s: ' % e.lineno if e.lineno else '') + t + ('. ' + h if h else '')
+
+
 # ---------- інтерактивна оболонка (як >>> в IDLE) ----------
 _shell_g = {'__name__': '__main__', '__builtins__': builtins}
 

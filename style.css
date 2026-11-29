@@ -557,3 +557,14 @@ body.exam #examv{display:block}
 .mc .qc b{font-size:15px}.mc .qc span{font-size:13px}
 .mc .hcards{gap:10px;margin:4px 0 8px}.mc .hcards .card{padding:12px;box-shadow:none}
 .mc .hcards .card h2{font-size:15px;margin:0 0 8px}.mc .lks{grid-template-columns:1fr;gap:8px}
+
+/* крок 1: виправ помилки */
+.fx{border-left:4px solid var(--er)}
+.fx .sh,.fxl .sh{margin-top:2px!important}
+.stp{margin:0;font-size:13.5px;font-weight:600;color:var(--mu)}
+.fx .fxt{margin:6px 0 0;font-size:15.5px;line-height:1.55}
+.stp.ok{display:flex;align-items:center;gap:6px;color:var(--ok);margin-bottom:6px}.stp.ok svg{width:15px;height:15px}
+.fx .tsh{margin-top:12px}
+.fxm{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:14.5px;line-height:1.5;background:color-mix(in srgb,var(--er) 11%,transparent)}
+.fxl{opacity:.7}.fxl .sh{display:flex;align-items:center;gap:8px}.fxl .sh svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#fxRun svg{fill:none;stroke:currentColor;stroke-width:2}
