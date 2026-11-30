@@ -1488,7 +1488,7 @@ function renderHome(){
   const dn=ids.filter(i=>done.includes(i)).length;
   return '<div class="card stg'+(dn===ids.length?' full':'')+'"><div class="sth"><span class="sti">'+(STI[ic]||STI.start)+'</span><div class="stn"><b>'+esc(t)+'</b>'+
    '<div class="stb"><i style="width:'+Math.round(dn/ids.length*100)+'%"></i></div></div></div><div class="stl">'+
-   ids.map(i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:numIn(i))+'</b><span>'+esc(LESSONS[i].s||LESSONS[i].t)+'</span>'+(i===nx?'<em>далі</em>':'')+'</button>').join('')+'</div></div>';
+   ids.map(i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:numIn(i))+'</b><span>'+esc(LESSONS[i].s||LESSONS[i].t)+'</span>'+'</button>').join('')+'</div></div>';
  }).join('');
 }
 const STI={

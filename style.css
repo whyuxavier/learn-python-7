@@ -570,3 +570,29 @@ body.exam #examv{display:block}
 #fxRun svg{fill:none;stroke:currentColor;stroke-width:2}
 /* чистий вигляд: без текстових лічильників у бічній панелі */
 .pc{display:none}#side .pb{margin-top:2px}
+/* програма курсу: етапи — колонки, уроки — кнопки */
+.mods.cols{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;align-items:stretch}
+.cols .stg{display:flex;flex-direction:column;gap:12px;padding:14px 12px;--c:var(--ac)}
+.cols .stg:nth-child(7n+1){--c:#8b9ee0}.cols .stg:nth-child(7n+2){--c:#e3b341}.cols .stg:nth-child(7n+3){--c:#6fcbb8}
+.cols .stg:nth-child(7n+4){--c:#ef8f8f}.cols .stg:nth-child(7n+5){--c:#7ea6d8}.cols .stg:nth-child(7n+6){--c:#b39ae8}.cols .stg:nth-child(7n+7){--c:#f0a36b}
+.cols .sth{flex-direction:column;align-items:flex-start;gap:8px;padding:0}
+.cols .sti{background:color-mix(in srgb,var(--c) 16%,transparent);color:var(--c)}
+.cols .stn{width:100%}.cols .stn b{font-size:15px}
+.cols .stb i{background:var(--c)}
+.cols .stl{display:flex;flex-direction:column;gap:7px}
+.cols .stg .ml{margin:0;align-items:center;gap:8px;padding:8px 10px;height:auto;border:1px solid var(--bd);background:var(--sf2);border-radius:10px;font-size:13.5px;line-height:1.3;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.4,.5,1),border-color .2s,box-shadow .2s}
+.cols .stg .ml b{margin:0;border-color:var(--c);color:var(--tx)}
+.cols .stg .ml.d b{background:var(--ok);border-color:var(--ok);color:#fff}
+.cols .stg .ml.nx{background:var(--sf2);outline:0;border-color:var(--c);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+.cols .stg .ml.nx b{border-color:var(--c);color:var(--tx)}
+@media(hover:hover){.cols .stg .ml:hover{transform:scale(1.06);border-color:var(--c);color:var(--tx);background:var(--sf2);box-shadow:0 6px 16px color-mix(in srgb,var(--c) 25%,transparent);position:relative;z-index:2}}
+@media(prefers-reduced-motion:reduce){.cols .stg .ml{transition:none}}
+@media(max-width:1000px){.mods.cols{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+@media(max-width:520px){.mods.cols{grid-template-columns:1fr}}
+.mods.cols{align-items:start}
+.cols .sth{flex-direction:row;align-items:center;gap:10px}
+.cols .sti{width:30px;height:30px;border-radius:9px}
+.cols .stn b{font-size:14.5px;line-height:1.2}
+.cols .stb{margin-top:6px}
+.cols .stg .ml{width:100%}
+.cols .stg{align-items:stretch}
