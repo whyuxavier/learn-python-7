@@ -1387,7 +1387,7 @@ function renderLesson(){
   testsHTML(l)+
   (l.hints?'<div class="hints">'+l.hints.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary><p>'+h+'</p></details>').join('')+'</div>':'')+
   (l.note?'<p class="hint">'+l.note+'</p>':'')+solHTML(l)+'</div>'+chHTML(l)+
- ((cur===(COURSE.qAt!=null?COURSE.qAt:15)||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(Object.assign({},q,{d:'Перевір себе: '+q.d}))).join(''):'')+
+ ((cur===(COURSE.qAt!=null?COURSE.qAt:15)||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q)).join(''):'')+
  (cur===N-1&&COURSE.next?'<a class="card promo nx" href="'+COURSE.next.url+'"><span class="pt"><small>Курс '+COURSE.g+' класу пройдено</small><b>Продовжити: '+COURSE.next.g+' клас</b></span><span class="btn pr pgo">Далі<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>':'')+
  (cur===N-1?$('#promo').outerHTML.replace(' id="promo"','').replace('card promo','card promo sm'):'')+
  '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
@@ -1467,7 +1467,7 @@ const QUESTS=[
  {u:'https://whyuxavier.github.io/python-quiz/',t:'Підсумковий квест: Python-змійка',d:'8 клас, квест з рівнями, базові конструкції, Tkinter',m:0,i:PYLOGO},
  {u:'https://whyuxavier.github.io/it-maysternia/apps/python-quest-9/',t:'Підсумковий квест: Основи Python',d:'9 клас, random, списки, словники, Turtle, Tkinter',m:1,i:PYLOGO},
  {u:'https://whyuxavier.github.io/it-maysternia/apps/bug-storm/',t:'Баг-шторм',d:'Гра й тест: виправ помилки в коді Python',i:'<svg viewBox="0 0 24 24" style="stroke:none"><path d="M9 6.5a3 3 0 0 1 6 0z" fill="#f0c75e"/><rect x="6.5" y="7.5" width="11" height="13" rx="5.5" fill="#6f8ad6"/><path d="M12 8.5v11" stroke="#fff" stroke-width="1.4"/><path d="M6.5 11H3.5M6.5 15H3M7.5 19l-2.5 2M17.5 11h3M17.5 15h3.5M16.5 19l2.5 2M10 4.5 8.5 2.5M14 4.5l1.5-2" stroke="#6f8ad6" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="12" r="1" fill="#fff"/><circle cx="14.5" cy="16" r="1" fill="#fff"/></svg>'}];
-const qcard=q=>'<a class="card qc" href="'+q.u+'"'+(q.self?'':' target="_blank" rel="noopener noreferrer"')+'><span class="qi">'+q.i+'</span><span><b>'+esc(q.t)+'</b><span>'+esc(q.d)+'</span></span><span class="go">'+GO+'</span></a>';
+const qcard=q=>'<a class="card qc" href="'+q.u+'"'+(q.self?'':' target="_blank" rel="noopener noreferrer"')+'><span class="qi">'+q.i+'</span><span><b>'+esc(q.t)+'</b></span><span class="go">'+GO+'</span></a>';
 $('#qlist').innerHTML=QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(qcard).join('');
 const LNK=a=>a.map(x=>'<a class="lk" href="'+x[0]+'" target="_blank" rel="noopener noreferrer"><b>'+esc(x[1])+'</b><span>'+esc(x[2])+'</span></a>').join('');
 $('#bonus').innerHTML='<div class="card"><h2>Інструменти</h2><div class="lks">'+LNK(TOOLS)+'</div></div>'+
@@ -1486,9 +1486,9 @@ function renderHome(){
  $('#mods').innerHTML=st.map(([t,ic,a,z])=>{
   const ids=[];for(let i=a;i<=Math.min(z,N-1);i++)ids.push(i);
   const dn=ids.filter(i=>done.includes(i)).length;
-  return '<div class="card stg'+(dn===ids.length?' full':'')+'"><div class="sth"><span class="sti">'+(STI[ic]||STI.start)+'</span><div class="stn"><b>'+esc(t)+'</b><small>'+dn+' з '+ids.length+'</small>'+
+  return '<div class="card stg'+(dn===ids.length?' full':'')+'"><div class="sth"><span class="sti">'+(STI[ic]||STI.start)+'</span><div class="stn"><b>'+esc(t)+'</b>'+
    '<div class="stb"><i style="width:'+Math.round(dn/ids.length*100)+'%"></i></div></div></div><div class="stl">'+
-   ids.map(i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:numIn(i))+'</b><span>'+esc(LESSONS[i].s||LESSONS[i].t)+(COURSE.mk&&COURSE.mk[i]?'<small>'+esc(COURSE.mk[i])+'</small>':'')+'</span>'+(i===nx?'<em>далі</em>':'')+'</button>').join('')+'</div></div>';
+   ids.map(i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:numIn(i))+'</b><span>'+esc(LESSONS[i].s||LESSONS[i].t)+'</span>'+(i===nx?'<em>далі</em>':'')+'</button>').join('')+'</div></div>';
  }).join('');
 }
 const STI={

@@ -568,3 +568,5 @@ body.exam #examv{display:block}
 .fxm{margin:10px 0 0;padding:8px 12px;border-radius:10px;font-size:14.5px;line-height:1.5;background:color-mix(in srgb,var(--er) 11%,transparent)}
 .fxl{opacity:.7}.fxl .sh{display:flex;align-items:center;gap:8px}.fxl .sh svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
 #fxRun svg{fill:none;stroke:currentColor;stroke-width:2}
+/* чистий вигляд: без текстових лічильників у бічній панелі */
+.pc{display:none}#side .pb{margin-top:2px}
