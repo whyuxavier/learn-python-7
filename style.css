@@ -620,14 +620,11 @@ body.exam #examv{display:block}
 .fxw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 20%,transparent);font-size:15px;line-height:1.45}
 .eb .fxh{margin-top:4px;color:var(--mu)}
 /* пам'ятка «Символи» */
-.sym{position:relative}
-.syB svg{width:18px;height:18px}
-.syp{position:fixed;left:auto;width:330px;max-width:calc(100vw - 16px);padding:10px;overflow:auto;overscroll-behavior:contain}
 .syt{margin:2px 4px 8px;font-size:13.5px;line-height:1.4;color:var(--mu)}
 .syt:last-child{margin:8px 4px 2px}
+#sdet .syg{margin:0 2px}
 .syg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
 .syb{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--sf);border-radius:9px;padding:6px 8px;font:inherit;font-size:13px;color:var(--tx);text-align:left;cursor:pointer;min-height:40px}
 .syb:hover,.syb:focus-visible{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
 .syb code{flex:none;min-width:30px;text-align:center;font:600 16px ui-monospace,Consolas,Menlo,monospace;color:var(--ac)}
 .syb span{line-height:1.25}
-@media(max-width:560px){.syB span{display:none}}

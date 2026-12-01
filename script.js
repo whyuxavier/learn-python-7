@@ -1651,16 +1651,11 @@ function openShare(){
 }
 function closeShare(){shm.hidden=true;$('#share').focus()}
 const mm=$('#mm'),moreB=$('#more');
-/* пам'ятка «Символи»: натиск вставляє символ у код */
-const symP=$('#symP'),symB=$('#symB');document.body.append(symP);
-function closeSym(){symP.hidden=true;symB.setAttribute('aria-expanded','false')}
-symB.onclick=e=>{e.stopPropagation();closeMore();symP.hidden=!symP.hidden;symB.setAttribute('aria-expanded',!symP.hidden);if(!symP.hidden){const q=symB.getBoundingClientRect();symP.style.top=(q.bottom+6)+'px';symP.style.right='auto';symP.style.left=Math.max(8,Math.min(q.right-symP.offsetWidth,innerWidth-symP.offsetWidth-8))+'px';symP.style.maxHeight=(innerHeight-q.bottom-18)+'px'}};
-symP.querySelectorAll('.syb').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{
+/* пам'ятка «Символи» в панелі керування: натиск вставляє символ у код */
+document.querySelectorAll('#sdet .syb').forEach(b=>b.onclick=()=>{
  const t=b.dataset.s,pair=/^(""|''|\(\)|\[\]|\{\})$/.test(t),s=ta.selectionStart,en=ta.selectionEnd;
- ta.focus();ta.setRangeText(pair?t[0]+ta.value.slice(s,en)+t[1]:t,s,en,'end');if(pair){const p=ta.selectionEnd-1;ta.setSelectionRange(p,p)}
- ta.dispatchEvent(new Event('input',{bubbles:true}));closeSym()}});
-document.addEventListener('click',e=>{if(!symP.hidden&&!e.target.closest('.sym,#symP'))closeSym()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!symP.hidden){closeSym();symB.focus()}});
+ ta.setRangeText(pair?t[0]+ta.value.slice(s,en)+t[1]:t,s,en,'end');if(pair){const p=ta.selectionEnd-1;ta.setSelectionRange(p,p)}
+ ta.dispatchEvent(new Event('input',{bubbles:true}));modal.hidden=true;ta.focus();toast('Вставлено: '+(t.trim()?t:'відступ'))});
 function closeMore(){mm.hidden=true;moreB.setAttribute('aria-expanded','false')}
 moreB.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;moreB.setAttribute('aria-expanded',!mm.hidden);if(!mm.hidden)mm.querySelector('.mi').focus()};
 mm.addEventListener('click',()=>closeMore());
