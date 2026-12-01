@@ -612,3 +612,22 @@ body.exam #examv{display:block}
 .hm{padding-bottom:20px}
 @media(max-width:600px){.mtop .btn{flex:1 1 100%;justify-content:center}}
 .pill .gn{flex:none;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,#4b8bbe,#306998);box-shadow:inset 0 -3px 0 rgba(255,212,59,.85)}
+
+/* плашка «навмисні помилки» над редактором і в кроці 1 */
+.fxb{display:flex;align-items:center;gap:10px;width:100%;border:0;border-bottom:1px solid color-mix(in srgb,var(--ac2) 40%,transparent);background:color-mix(in srgb,var(--gold) 22%,var(--sf2));color:var(--tx);padding:9px 14px;font:inherit;font-size:15px;line-height:1.4;text-align:left;cursor:pointer}
+.fxb[hidden]{display:none}
+.fxb svg,.fxw svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ac2);stroke-width:1.8;stroke-linecap:round}
+.fxw{display:flex;gap:10px;align-items:flex-start;margin:8px 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--gold) 20%,transparent);font-size:15px;line-height:1.45}
+.eb .fxh{margin-top:4px;color:var(--mu)}
+/* пам'ятка «Символи» */
+.sym{position:relative}
+.syB svg{width:18px;height:18px}
+.syp{position:fixed;left:auto;width:330px;max-width:calc(100vw - 16px);padding:10px;overflow:auto;overscroll-behavior:contain}
+.syt{margin:2px 4px 8px;font-size:13.5px;line-height:1.4;color:var(--mu)}
+.syt:last-child{margin:8px 4px 2px}
+.syg{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.syb{display:flex;align-items:center;gap:8px;border:1px solid var(--bd);background:var(--sf);border-radius:9px;padding:6px 8px;font:inherit;font-size:13px;color:var(--tx);text-align:left;cursor:pointer;min-height:40px}
+.syb:hover,.syb:focus-visible{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
+.syb code{flex:none;min-width:30px;text-align:center;font:600 16px ui-monospace,Consolas,Menlo,monospace;color:var(--ac)}
+.syb span{line-height:1.25}
+@media(max-width:560px){.syB span{display:none}}

@@ -530,6 +530,7 @@ function showError(o){
  const d=document.createElement('div');d.className='eb'+(o.stop?' st':'');
  const where=o.line?(o.file&&o.file!==(files[0]&&files[0][0])?o.file+', рядок '+o.line:'Рядок '+o.line)+': ':'';
  d.innerHTML='<b>'+esc(where+o.title)+'</b>'+(o.hint?'<span class="h">'+esc(o.hint)+'</span>':'')+(o.raw?'<code>'+esc(o.raw)+'</code>':'');
+ if(!o.stop&&fxPending(cur))d.insertAdjacentHTML('beforeend','<span class="h fxh">Це навмисна помилка в заготовці. Виправ її й запусти знову.</span>');
  if(o.line){
   const go=()=>{const fi=files.findIndex(f=>f[0]===o.file);if(fi>=0&&fi!==file){file=fi;loadEditor()}
    setErr(o.line);const ls=ta.value.split('\n');let p=0;for(let i=0;i<o.line-1&&i<ls.length;i++)p+=ls[i].length+1;
@@ -1336,13 +1337,17 @@ const LOCKI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" 
 const nBug=n=>n+' '+(n===1?'помилку':n<5?'помилки':'помилок');
 function fixHTML(l){
  const f=l.fix;
- return '<div class="card fx"><p class="stp">Крок 1 з 2</p><h3 class="sh">Виправ '+nBug(f.n)+'</h3><p class="fxt">'+f.t+'</p>'+
+ return '<div class="card fx"><p class="stp">Крок 1 з 2</p><h3 class="sh">Виправ '+nBug(f.n)+'</h3><p class="fxw">'+BUGI+'<span>Це завдання на пошук помилок: у коді навмисно є '+nBug(f.n)+', тому програма спершу не працює. Це не збій сайту.</span></p><p class="fxt">'+f.t+'</p>'+
  (f.io?'<h3 class="sub">'+(f.g?'Після виправлення':'Після виправлення програма виведе')+'</h3><pre class="io">'+esc(f.io)+'</pre>':'')+
  '<div class="tsh"><button class="btn pr" id="fxRun">'+FXI+'Перевірити</button><span>Виправляй код у редакторі й запускай. Коли програма запрацює, відкриється крок 2.</span></div>'+
  '<p class="fxm" id="fxMsg" hidden></p>'+
  (f.l?'<div class="hints"><details><summary>Де шукати?</summary><p>У початковому коді помилки в рядках: '+f.l.join(', ')+'.</p></details></div>':'')+
  '</div><div class="card fxl"><p class="stp">Крок 2 з 2</p><h3 class="sh">'+LOCKI+'Доробити програму</h3><p class="hint">Відкриється, коли програма запрацює без помилок.</p></div>';
 }
+const BUGI='<svg viewBox="0 0 24 24"><path d="M9 6.5a3 3 0 0 1 6 0"/><rect x="7" y="7.5" width="10" height="12.5" rx="5"/><path d="M12 9v10M7 11H4M7 15H3.5M8 19l-2 2M17 11h3M17 15h3.5M16 19l2 2"/></svg>';
+/* плашка над редактором: у заготовці навмисно є помилки */
+function fxBanner(){const b=$('#fxb');if(!b)return;const on=fxPending(cur);b.hidden=!on;
+ if(on){const n=L().fix.n;b.innerHTML=BUGI+'<span><b>У цьому коді навмисно є '+nBug(n)+'.</b> Знайди й виправ '+(n===1?'її':'їх')+' — підказки на вкладці «Завдання».</span>';b.onclick=()=>setTab('tk')}}
 let fixing=false;
 async function fixCheck(quiet){
  const l=L(),f=l.fix;if(!f||fixing||!fxPending(cur))return;
@@ -1394,7 +1399,7 @@ function renderLesson(){
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?CHECK+'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr" id="next">'+(cur===N-1?'На головну →':'Далі →')+'</button></div></div>';
  setTab(tabs[cur]||'th',true);
- $('#toTask').onclick=()=>setTab('tk');fixBind();
+ $('#toTask').onclick=()=>setTab('tk');fixBind();fxBanner();
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>cur===N-1?showHome():go(cur+1);
  $('#mark').onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):done.concat(cur);store.set('done',done);renderNav();renderLesson();toast(done.includes(cur)?'Урок завершено':'Позначку знято')};
  document.querySelectorAll('#p-th [data-run]').forEach(b=>b.onclick=()=>runCode(EXS(l)[+b.dataset.run].c));
@@ -1646,6 +1651,16 @@ function openShare(){
 }
 function closeShare(){shm.hidden=true;$('#share').focus()}
 const mm=$('#mm'),moreB=$('#more');
+/* пам'ятка «Символи»: натиск вставляє символ у код */
+const symP=$('#symP'),symB=$('#symB');document.body.append(symP);
+function closeSym(){symP.hidden=true;symB.setAttribute('aria-expanded','false')}
+symB.onclick=e=>{e.stopPropagation();closeMore();symP.hidden=!symP.hidden;symB.setAttribute('aria-expanded',!symP.hidden);if(!symP.hidden){const q=symB.getBoundingClientRect();symP.style.top=(q.bottom+6)+'px';symP.style.right='auto';symP.style.left=Math.max(8,Math.min(q.right-symP.offsetWidth,innerWidth-symP.offsetWidth-8))+'px';symP.style.maxHeight=(innerHeight-q.bottom-18)+'px'}};
+symP.querySelectorAll('.syb').forEach(b=>{b.onmousedown=e=>e.preventDefault();b.onclick=()=>{
+ const t=b.dataset.s,pair=/^(""|''|\(\)|\[\]|\{\})$/.test(t),s=ta.selectionStart,en=ta.selectionEnd;
+ ta.focus();ta.setRangeText(pair?t[0]+ta.value.slice(s,en)+t[1]:t,s,en,'end');if(pair){const p=ta.selectionEnd-1;ta.setSelectionRange(p,p)}
+ ta.dispatchEvent(new Event('input',{bubbles:true}));closeSym()}});
+document.addEventListener('click',e=>{if(!symP.hidden&&!e.target.closest('.sym,#symP'))closeSym()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!symP.hidden){closeSym();symB.focus()}});
 function closeMore(){mm.hidden=true;moreB.setAttribute('aria-expanded','false')}
 moreB.onclick=e=>{e.stopPropagation();mm.hidden=!mm.hidden;moreB.setAttribute('aria-expanded',!mm.hidden);if(!mm.hidden)mm.querySelector('.mi').focus()};
 mm.addEventListener('click',()=>closeMore());
