@@ -1335,13 +1335,34 @@ const fxHas=(p,out)=>p instanceof RegExp?p.test(out):fxNorm(out).includes(fxNorm
 const FXI='<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>';
 const LOCKI='<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const nBug=n=>n+' '+(n===1?'помилку':n<5?'помилки':'помилок');
+/* три підказки кроку 1: де → що не так → як виправити */
+function fixHints(f){
+ if(!f.l)return '';
+ const rows=f.l.length>1?'рядках '+f.l.slice(0,-1).join(', ')+' і '+f.l[f.l.length-1]:'рядку '+f.l[0];
+ let h='<div class="hints fxhints"><details><summary></summary><p>Помилки в '+rows+' початкового коду. Порівняй їх із прикладами в теорії.</p></details>';
+ if(f.e){
+  h+='<details><summary></summary><ul class="fxy">'+f.e.map(e=>'<li><b>Рядок '+e.l+'.</b> '+esc(e.y)+'</li>').join('')+'</ul></details>';
+  h+='<details><summary></summary>'+f.e.map(e=>'<div class="fxd"><span class="fxn">Рядок '+e.l+'</span><span class="fxk">було</span><code class="was">'+esc(e.w)+'</code><span class="fxk">треба</span><code class="now">'+esc(e.r)+'</code></div>').join('')+'</details>';
+ }
+ return h+'</div>';
+}
+function fixHintsBind(){
+ const ds=[...document.querySelectorAll('#p-tk .fxhints details')];if(!ds.length)return;
+ const names=['де помилки','що не так','як виправити'];let opened=store.get('fxh:'+cur,-1);
+ const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);d.querySelector('summary').textContent='Підказка '+(i+1)+': '+names[i]+(lk?' — після підказки '+i:'')});
+ ds.forEach((d,i)=>{
+  d.querySelector('summary').addEventListener('click',e=>{if(i>opened+1){e.preventDefault();toast('Спершу відкрий підказку '+i)}});
+  d.addEventListener('toggle',()=>{if(d.open&&i>opened){opened=i;store.set('fxh:'+cur,i);sync()}});
+ });
+ sync();
+}
 function fixHTML(l){
  const f=l.fix;
  return '<div class="card fx"><p class="stp">Крок 1 з 2</p><h3 class="sh">Виправ '+nBug(f.n)+'</h3><p class="fxw">'+BUGI+'<span>Це завдання на пошук помилок: у коді навмисно є '+nBug(f.n)+', тому програма спершу не працює. Це не збій сайту.</span></p><p class="fxt">'+f.t+'</p>'+
  (f.io?'<h3 class="sub">'+(f.g?'Після виправлення':'Після виправлення програма виведе')+'</h3><pre class="io">'+esc(f.io)+'</pre>':'')+
  '<div class="tsh"><button class="btn pr" id="fxRun">'+FXI+'Перевірити</button><span>Виправляй код у редакторі й запускай. Коли програма запрацює, відкриється крок 2.</span></div>'+
  '<p class="fxm" id="fxMsg" hidden></p>'+
- (f.l?'<div class="hints"><details><summary>Де шукати?</summary><p>У початковому коді помилки в рядках: '+f.l.join(', ')+'.</p></details></div>':'')+
+ fixHints(f)+
  '</div><div class="card fxl"><p class="stp">Крок 2 з 2</p><h3 class="sh">'+LOCKI+'Доробити програму</h3><p class="hint">Відкриється, коли програма запрацює без помилок.</p></div>';
 }
 const BUGI='<svg viewBox="0 0 24 24"><path d="M9 6.5a3 3 0 0 1 6 0"/><rect x="7" y="7.5" width="10" height="12.5" rx="5"/><path d="M12 9v10M7 11H4M7 15H3.5M8 19l-2 2M17 11h3M17 15h3.5M16 19l2 2"/></svg>';
@@ -1369,7 +1390,7 @@ async function fixCheck(quiet){
  const m=$('#fxMsg');if(m&&msg){m.hidden=false;m.textContent=msg}
  const bb=$('#fxRun');if(bb){bb.disabled=false;bb.innerHTML=FXI+'Перевірити'}
 }
-function fixBind(){const b=$('#fxRun');if(b)b.onclick=()=>fixCheck(false)}
+function fixBind(){const b=$('#fxRun');if(b)b.onclick=()=>fixCheck(false);fixHintsBind()}
 /* хто вже почав урок до появи кроку 1 — одразу бачить завдання */
 try{if(!store.get('fxm',0)){LESSONS.forEach((l,i)=>{const v=store.get(codeKey(i),null);if(!l.fix||!v||!v.length)return;
  if(noComments(v[0][1]).split('\n').filter(s=>s.trim()).length>2)store.set(fxKey(i),1);else store.del(codeKey(i))});store.set('fxm',1)}}catch(e){}
@@ -1854,7 +1875,7 @@ function shellBind(){
 }
 /* ---------- підказки відкриваються по черзі ---------- */
 function hintsBind(){
- const ds=[...document.querySelectorAll('#p-tk .hints details')];let opened=store.get('hn:'+cur,-1);
+ const ds=[...document.querySelectorAll('#p-tk .hints:not(.fxhints) details')];let opened=store.get('hn:'+cur,-1);
  const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);d.querySelector('summary').textContent='Підказка '+(i+1)+(lk?' — після підказки '+i:'')});
  ds.forEach((d,i)=>{
   d.querySelector('summary').addEventListener('click',e=>{if(i>opened+1){e.preventDefault();toast('Спершу відкрий підказку '+i)}});

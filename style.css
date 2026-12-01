@@ -628,3 +628,14 @@ body.exam #examv{display:block}
 .syb:hover,.syb:focus-visible{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--sf))}
 .syb code{flex:none;min-width:30px;text-align:center;font:600 16px ui-monospace,Consolas,Menlo,monospace;color:var(--ac)}
 .syb span{line-height:1.25}
+
+/* підказки кроку 1 */
+.fxy{margin:8px 0 10px;padding-left:18px;font-size:15px;line-height:1.5}
+.fxy li+li{margin-top:6px}
+.fxd{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;margin:10px 0}
+.fxd+.fxd{border-top:1px dashed var(--bd);padding-top:10px}
+.fxn{grid-column:1/-1;font-weight:600;font-size:14px}
+.fxk{font-size:13px;color:var(--mu)}
+.fxd code{display:block;white-space:pre-wrap;word-break:break-word;font:14px ui-monospace,Consolas,Menlo,monospace;padding:5px 8px;border-radius:7px}
+.fxd .was{background:color-mix(in srgb,var(--er) 14%,transparent)}
+.fxd .now{background:color-mix(in srgb,var(--ok,#3fb950) 16%,transparent)}
