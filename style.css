@@ -639,3 +639,7 @@ body.exam #examv{display:block}
 .fxd code{display:block;white-space:pre-wrap;word-break:break-word;font:14px ui-monospace,Consolas,Menlo,monospace;padding:5px 8px;border-radius:7px}
 .fxd .was{background:color-mix(in srgb,var(--er) 14%,transparent)}
 .fxd .now{background:color-mix(in srgb,var(--ok,#3fb950) 16%,transparent)}
+
+/* сильніші підказки: план дій і каркас коду */
+.hints .hxp{margin:8px 0 10px;padding-left:22px;font-size:15px}.hints .hxp li{margin:3px 0}.hints .hxk{margin:0 0 10px}
+.chh summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--ac);margin-top:4px;list-style:none}.chh summary::-webkit-details-marker{display:none}.chh summary::before{content:"💡 "}.chh p{margin:4px 0 6px!important}

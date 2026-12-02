@@ -1394,6 +1394,14 @@ function fixBind(){const b=$('#fxRun');if(b)b.onclick=()=>fixCheck(false);fixHin
 /* хто вже почав урок до появи кроку 1 — одразу бачить завдання */
 try{if(!store.get('fxm',0)){LESSONS.forEach((l,i)=>{const v=store.get(codeKey(i),null);if(!l.fix||!v||!v.length)return;
  if(noComments(v[0][1]).split('\n').filter(s=>s.trim()).length>2)store.set(fxKey(i),1);else store.del(codeKey(i))});store.set('fxm',1)}}catch(e){}
+/* підказки до завдання: звичайні (hints) + сильніші для тих, кому важко почати (hx: план дій і каркас коду) */
+function hintsHTML(l){
+ const a=(l.hints||[]).map(h=>['','<p>'+h+'</p>']);
+ if(l.hx){if(l.hx.p)a.push([' · план дій','<ol class="hxp">'+l.hx.p.map(x=>'<li>'+x+'</li>').join('')+'</ol>']);
+  if(l.hx.k)a.push([' · каркас коду','<p>Заміни <code>___</code> на потрібний код.</p><pre class="hxk"><code>'+hlPy(l.hx.k)+'</code></pre>'])}
+ if(!a.length)return '';
+ return '<div class="hints">'+a.map((h,i)=>'<details><summary data-n="'+h[0]+'">Підказка '+(i+1)+h[0]+'</summary>'+h[1]+'</details>').join('')+'</div>';
+}
 function renderLesson(){
  const l=L(),d=done.includes(cur);
  $('#lesson').innerHTML=
@@ -1411,7 +1419,7 @@ function renderLesson(){
  '<h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' class="au" title="Перевіряється автоматично"':' class="tc" title="Зараховується під час здачі роботи, перевіряє вчитель"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+x+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">'+(/^Роботу здано/.test(x)?'після здачі':'перевіряє вчитель')+'</small>')+'</span></label></li>').join('')+'</ul>'+
   testsHTML(l)+
-  (l.hints?'<div class="hints">'+l.hints.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary><p>'+h+'</p></details>').join('')+'</div>':'')+
+  hintsHTML(l)+
   (l.note?'<p class="hint">'+l.note+'</p>':'')+solHTML(l)+'</div>'+chHTML(l)+
  ((cur===(COURSE.qAt!=null?COURSE.qAt:15)||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q)).join(''):'')+
  (cur===N-1&&COURSE.next?'<a class="card promo nx" href="'+COURSE.next.url+'"><span class="pt"><small>Курс '+COURSE.g+' класу пройдено</small><b>Продовжити: '+COURSE.next.g+' клас</b></span><span class="btn pr pgo">Далі<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>':'')+
@@ -1850,7 +1858,7 @@ function solHTML(l){
 }
 function chHTML(l){
  if(!l.ch)return '';
- return '<div class="card chl"><h3 class="sh">Для тих, хто впорався швидко</h3><p class="hint">Необов\'язкові завдання — на оцінку уроку не впливають.</p>'+l.ch.map(x=>'<div class="chi"><b>'+x[0]+'</b><p>'+x[1]+'</p></div>').join('')+'</div>';
+ return '<div class="card chl"><h3 class="sh">Для тих, хто впорався швидко</h3><p class="hint">Необов\'язкові завдання — на оцінку уроку не впливають.</p>'+l.ch.map(x=>'<div class="chi"><b>'+x[0]+'</b><p>'+x[1]+'</p>'+(x[2]?'<details class="chh"><summary>Підказка</summary><p>'+x[2]+'</p></details>':'')+'</div>').join('')+'</div>';
 }
 /* ---------- інтерактивна оболонка >>> (як у IDLE) ---------- */
 function shellHTML(){return '<div class="shl" id="shl"><div class="shb"><span>Оболонка Python</span><button type="button" class="btn" id="shR">Очистити</button></div><div class="sho" id="sho"><span class="sys">Введи команду після &gt;&gt;&gt; і натисни Enter. Спробуй: 2 + 3</span>\n</div><label class="shi"><span>&gt;&gt;&gt;</span><input id="shIn" autocomplete="off" spellcheck="false" autocapitalize="off" aria-label="Команда для оболонки Python"></label></div>'}
@@ -1876,7 +1884,7 @@ function shellBind(){
 /* ---------- підказки відкриваються по черзі ---------- */
 function hintsBind(){
  const ds=[...document.querySelectorAll('#p-tk .hints:not(.fxhints) details')];let opened=store.get('hn:'+cur,-1);
- const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);d.querySelector('summary').textContent='Підказка '+(i+1)+(lk?' — після підказки '+i:'')});
+ const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);{const sm=d.querySelector('summary');sm.textContent='Підказка '+(i+1)+(lk?' — після підказки '+i:(sm.dataset.n||''))}});
  ds.forEach((d,i)=>{
   d.querySelector('summary').addEventListener('click',e=>{if(i>opened+1){e.preventDefault();toast('Спершу відкрий підказку '+i)}});
   d.addEventListener('toggle',()=>{if(d.open&&i>opened){opened=i;store.set('hn:'+cur,i);sync()}});

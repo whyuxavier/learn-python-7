@@ -1084,3 +1084,281 @@ print(f(3, 4))`,r:['10'],e:`3 · 2 + 4 = 10.`},
 if age = 18:
     print("Повноліття!")`,r:1,e:`В умові треба порівнювати: <code>age == 18</code>. Один знак = — це присвоєння.`}
 ];
+
+/* Сильніші підказки для тих, кому важко почати: p — план дій, k — каркас коду з пропусками ___, ch — підказки до додаткових завдань. */
+const HX={
+0:{p:[`Залиш перші три рядки як є.`,`Після кроку 2 допиши три рядки <code>print("3. ...")</code>, <code>print("4. ...")</code>, <code>print("5. ...")</code> — своїми словами.`,`В останньому <code>print</code> додай до виразу хвилини на кроки 3, 4 і 5 через <code>+</code>.`],
+k:`print("Мій ранковий алгоритм")
+print("1. Прокинутися о 7:00")
+print("2. Вмитися й почистити зуби")
+print("3. ___")
+print("4. ___")
+print("5. ___")
+print("Хвилин на збори:")
+print(5 + 10 + ___ + ___ + ___)`,
+ch:[`Скопіюй ранкову частину й зміни слова на вечірні. Загальні хвилини — один <code>print</code> з виразом: ранкові + вечірні числа.`,`Кожен крок — окремий <code>print</code> з номером. Подумай: хто показує, що означає «нічия»?`]},
+1:{p:[`Залиш усі рядки, що вже є.`,`Додай рядок-підпис у лапках: «Площа на одного учня, м2:».`,`Під ним — <code>print</code> з виразом без лапок: площа (<code>8 * 6</code>) поділена на 24.`],
+k:`print("Клас 8 x 6 м")
+print("Площа підлоги, м2:")
+print(8 * 6)
+print("Довжина плінтуса, м:")
+print(2 * (8 + 6))
+print("___")
+print(8 * 6 / ___)`,
+ch:[`Спершу підпис у лапках, потім <code>print(2 * (8 + 6) * 3)</code>.`,`Файл з'явиться в «Завантаженнях». У IDLE: File → Open, обери файл, натисни F5.`]},
+2:{p:[`Після рядка з часом додай <code>print</code> з місцем.`,`Додай рядок про учасників: текст і вираз <code>8 * 4</code> через кому.`,`Повтори рамку <code>"*" * 30</code>.`,`Останній рядок — запрошення.`],
+k:`# Оголошення для екрана в холі
+print("*" * 30)
+print("   ШКІЛЬНИЙ ТУРНІР З ШАШОК")
+print("*" * 30)
+print("Дата:", 5, "грудня")
+print("Початок о 14:30")
+print("Місце: ___")
+print("Учасників:", ___ * ___)
+print(___ * 30)
+print("___")`,
+ch:[`28 пробілів між стінками: <code>" " * 28</code>. Такий рядок друкуй кілька разів між верхньою і нижньою рамкою.`,`Кожен день — окремий <code>print</code>: <code>print("Понеділок:", "шахи")</code>.`]},
+3:{p:[`Під змінною <code>city</code> створи змінну <code>hobby</code> з текстом у лапках.`,`Додай у картку два рядки: «Місто:» і «Захоплення:» — змінна після коми, без лапок.`,`Збільш вік: <code>age = age + 1</code>.`,`Виведи новий вік з підписом.`],
+k:`name = "Марта"
+age = 12
+city = "Полтава"
+hobby = "___"
+print("=== Профіль ===")
+print("Ім'я:", name)
+print("Вік:", age)
+print("Місто:", ___)
+print("Захоплення:", ___)
+age = ___ + 1
+print("Наступного року мені буде:", ___)`,
+ch:[`Після першої картки напиши <code>name = "..."</code>, <code>age = ...</code> і т. д. з новими значеннями, а потім скопіюй рядки з <code>print</code>.`,`<code>temp = a</code>, потім <code>a = b</code>, потім <code>b = temp</code>. Виведи a і b до і після.`]},
+4:{p:[`Створи змінну <code>available</code> зі значенням <code>True</code> (без лапок!).`,`Виведи її так само, як інші: текст, значення, <code>type(...)</code>.`,`Виведи ціну без копійок: <code>int(price)</code>.`,`Виведи вартість запасу: <code>price * count</code>.`],
+k:`name = "Навушники"
+price = 350.5
+count = 12
+available = ___
+print("Назва:", name, type(name))
+print("Ціна:", price, type(price))
+print("На складі:", count, type(count))
+print("У наявності:", available, type(___))
+print("Ціна без копійок:", int(___))
+print("Вартість запасу:", ___ * ___)`,
+ch:[`Спробуй у оболонці. Порада: <code>int()</code> робить число, а <code>*</code> з рядком — повторює текст.`,`Набери кожен вираз в оболонці всередині <code>type(...)</code>.`]},
+5:{p:[`Під рядком з кількістю запитай ціну: <code>float(input(...))</code>.`,`Порахуй суму: <code>total = count * price</code>.`,`Виведи ім'я, «до сплати:», суму і «грн».`],
+k:`name = input("Ім'я покупця: ")
+count = int(input("Кількість квитків: "))
+price = ___(input("Ціна квитка, грн: "))
+total = ___ * ___
+print(name + ", до сплати:", ___, "грн")`,
+ch:[`<code>discount = int(input("Знижка, %: "))</code>, далі формула з умови і <code>print</code>.`,`Нова змінна з кількістю порцій, потім <code>total = total + порції * 85</code>.`]},
+6:{p:[`Запитай кількість ручок: <code>p = int(input(...))</code>.`,`Порахуй вартість ручок і загальну суму.`,`Додай у чек три рядки з f-рядками: ручки, разом, решта (500 мінус сума).`],
+k:`notebook = 18
+pen = 25
+n = int(input("Скільки зошитів? "))
+p = int(input("Скільки ручок? "))
+cost_n = n * notebook
+cost_p = ___ * ___
+total = ___ + ___
+print("------- ЧЕК -------")
+print(f"Зошит x {n} = {cost_n} грн")
+print(f"Ручка x {___} = {___} грн")
+print(f"Разом: {___} грн")
+print(f"Решта з 500 грн: {500 - ___} грн")
+print("Дата:", end=" ")
+print(22, 11, 2026, sep=".")`,
+ch:[`Ціна лінійки — <code>ruler = 12.5</code>. У f-рядку пиши <code>{total:.2f}</code> замість <code>{total}</code>.`,`<code>print("-" * 19)</code> — зверху й знизу чека.`]},
+7:{p:[`Усі оцінки — через <code>int(input(...))</code>: m1, m2, m3, m4.`,`Сума в окремій змінній: <code>total = m1 + m2 + m3 + m4</code>.`,`Середнє: <code>total / 4</code>.`,`Виведи суму і середній бал.`],
+k:`m1 = int(input("Оцінка 1: "))
+m2 = int(input("Оцінка 2: "))
+m3 = ___
+m4 = ___
+total = ___
+avg = total / ___
+print("Сума балів:", total)
+print("Середній бал:", avg)`,
+ch:[`Додай <code>test = int(input("Контрольна: "))</code> і поділи на 5, бо контрольна рахується двічі.`,`За рік: <code>x * 52 - y * 12</code>.`]},
+8:{p:[`Перевір: години — <code>// 60</code>, хвилини — <code>% 60</code>.`,`Запитай суму грошей і кількість друзів (обидва <code>int</code>).`,`Кожному: <code>money // friends</code>, залишок: <code>money % friends</code>.`],
+k:`minutes = int(input("Тривалість фільму, хв: "))
+h = minutes // 60
+m = minutes % 60
+print("Це", h, "год", m, "хв")
+money = int(input("Сума, грн: "))
+friends = ___
+print("Кожному:", money ___ friends, "грн")
+print("Залишок:", money ___ friends, "грн")`,
+ch:[`Купюр по 200: <code>s // 200</code>. Що лишилось: <code>s % 200</code>. З залишком зроби те саме для 50.`,`Сотні: <code>n // 100</code>, десятки: <code>n // 10 % 10</code>, одиниці: <code>n % 10</code>.`]},
+9:{p:[`Запитай ціну піци: <code>float(input(...))</code>.`,`Площа: <code>math.pi * r ** 2</code> (r у квадраті).`,`Ціна за 100 см²: ціна / площа * 100.`,`Виведи її через <code>round(..., 2)</code>.`],
+k:`import math
+d = float(input("Діаметр піци, см: "))
+price = ___(input("Ціна, грн: "))
+r = d / 2
+area = math.pi * r ** ___
+per100 = ___ / ___ * 100
+print("Площа:", round(area, 1), "см2")
+print("Ціна за 100 см2:", round(___, 2), "грн")`,
+ch:[`Порахуй per100 для кожної піци окремо (p1 і p2) і виведи різницю.`,`Площа стіни <code>a * b</code>, поділи на 12 і заокругли вгору: <code>math.ceil(...)</code>.`]},
+10:{p:[`Запитай зріст: <code>height = int(input(...))</code>.`,`Дві логічні змінні: <code>age_ok = age >= 10</code> і <code>height_ok = height >= 140</code>.`,`Загальна: <code>can_ride = age_ok and height_ok</code>.`,`Виведи три рядки з підписами.`],
+k:`age = int(input("Вік: "))
+height = ___
+age_ok = age >= 10
+height_ok = height ___ 140
+can_ride = age_ok ___ height_ok
+print("Вік підходить:", age_ok)
+print("Зріст підходить:", ___)
+print("Можна кататися:", ___)`,
+ch:[`<code>vip = input(...) == "так"</code>. Загальна умова: <code>(age_ok or vip) and height_ok</code>.`,`Чотири рядки <code>print(True, True, True and True, True or True)</code> — міняй значення.`]},
+11:{p:[`Залиш if…else про парність як є.`,`Під ним, без відступу, новий <code>if</code>: остача від ділення на 5 дорівнює 0.`,`У тілі (з відступом) — <code>print("Ділиться на 5")</code>. Else не потрібен.`],
+k:`n = int(input("Введи число: "))
+if n % 2 == 0:
+    print(n, "— парне")
+else:
+    print(n, "— непарне")
+if n % ___ == ___:
+    print("___")`,
+ch:[`<code>if n &lt; 0:</code> і в тілі <code>print("від'ємне")</code>.`,`<code>m = a</code>, потім <code>if b &lt; m: m = b</code>, так само для c.`]},
+12:{p:[`На початку запитай про дощ: <code>rain = input(...)</code>.`,`Перед <code>else</code> додай <code>elif t &lt;= 20:</code> з порадою «Вистачить светра».`,`Після всього розгалуження — окремий <code>if rain == "так":</code>.`],
+k:`t = float(input("Температура: "))
+rain = input("Чи йде дощ? (так/ні): ")
+if t < 0:
+    print("Одягни зимову куртку")
+elif t <= 10:
+    print("Візьми теплу куртку")
+elif t <= ___:
+    print("___")
+else:
+    print("Можна в футболці")
+if rain == "___":
+    print("Візьми парасольку")`,
+ch:[`Всередині <code>if rain == "так":</code> зроби ще один <code>if wind &gt; 15:</code> з відступом.`,`Почни з <code>if age &lt; 6:</code>, далі <code>elif age &lt;= 17:</code>, <code>elif age &lt;= 59:</code>, <code>else</code>.`]},
+13:{p:[`До циклу: <code>s = 0</code>.`,`У тілі циклу (з відступом) після print: <code>s += n * i</code>.`,`Після циклу (без відступу) виведи суму.`],
+k:`n = int(input("Число: "))
+s = ___
+for i in range(1, 11):
+    print(n, "x", i, "=", n * i)
+    s += ___
+print("Сума добутків:", ___)`,
+ch:[`<code>for i in range(1, n + 1):</code> і <code>print(i * i)</code>.`,`Спосіб 1: <code>range(2, 51, 2)</code>. Спосіб 2: <code>range(1, 51)</code> і <code>if i % 2 == 0</code>.`]},
+14:{p:[`Виправлену умову залиш: цикл іде, поки <code>saved &lt; price</code>.`,`До циклу створи <code>week = 0</code>.`,`У тілі: додай внесок, <code>week += 1</code>, виведи тиждень і суму.`,`Після циклу — скільки тижнів.`],
+k:`price = int(input("Вартість покупки, грн: "))
+weekly = int(input("Відкладаю щотижня, грн: "))
+saved = 0
+week = ___
+while saved < price:
+    saved += weekly
+    week ___ 1
+    print("Тиждень", ___, ":", ___, "грн")
+print("Мети досягнуто за", ___, "тижнів!")`,
+ch:[`У тілі циклу: <code>if week % 4 == 0:</code> і <code>saved += 100</code>.`,`<code>while True:</code>, у тілі input, лічильник спроб, і <code>if guess == secret: break</code>.`]},
+15:{p:[`Після прямокутника — порожній <code>print()</code>.`,`Зовнішній цикл: <code>for i in range(1, rows + 1):</code>.`,`Внутрішній: <code>for j in range(i):</code> — друкує «*» з <code>end=""</code>.`,`Після внутрішнього — <code>print()</code>, щоб перейти на новий рядок.`],
+k:`rows = int(input("Рядків: "))
+cols = int(input("Стовпців: "))
+for r in range(rows):
+    for c in range(cols):
+        print("*", end="")
+    print()
+print()
+for i in range(1, ___):
+    for j in range(___):
+        print("*", end=___)
+    ___`,
+ch:[`Друкуй «*», якщо <code>r == 0 or r == rows - 1 or c == 0 or c == cols - 1</code>, інакше пробіл.`,`Два цикли від 1 до 9, усередині <code>print(i * j, end="\\t")</code>, після внутрішнього — <code>print()</code>.`]},
+16:{p:[`Запитай прізвище й рік — обидва як рядки (без <code>int</code>).`,`Виведи ім'я навпаки: <code>name[::-1]</code>.`,`Нікнейм: <code>name[:3]</code> + <code>surname[-2:]</code> + <code>year[-2:]</code>.`,`Виведи нікнейм.`],
+k:`name = input("Ім'я: ")
+surname = input("Прізвище: ")
+year = input("Рік народження: ")
+print("Довжина імені:", len(name))
+print("Перша літера:", name[0])
+print("Остання літера:", name[-1])
+print("Навпаки:", name[___])
+nick = name[___] + surname[___] + year[___]
+print("Нікнейм:", nick)`,
+ch:[`<code>if word == word[::-1]:</code> — паліндром, інакше ні.`,`Перша літера слова — <code>[0]</code>. Склей: <code>surname + " " + name[0] + ". " + ...</code>.`]},
+17:{p:[`Друге число теж через <code>random.randint</code>; кидків має бути n — <code>range(1, n + 1)</code>.`,`До циклу: <code>total = 0</code> і <code>doubles = 0</code>.`,`У циклі: <code>total += a + b</code>; якщо <code>a == b</code> — <code>doubles += 1</code>.`,`Після циклу виведи обидва.`],
+k:`import random
+n = int(input("Скільки кидків? "))
+total = 0
+doubles = ___
+for i in range(1, n + 1):
+    a = random.randint(1, 6)
+    b = random.randint(1, 6)
+    print(f"Кидок {i}: {a} і {b}, сума {a + b}")
+    total += ___
+    if a ___ b:
+        doubles += ___
+print("Загальна сума:", ___)
+print("Дублів:", ___)`,
+ch:[`Два лічильники перемог. У циклі 5 разів: два randint і if/elif, хто більше.`,`У циклі: два randint, <code>input</code> відповіді, <code>if int(ans) == a * b</code>.`]},
+18:{p:[`Функцію <code>price</code> не змінюй.`,`Запитай кількість відвідувачів n; створи <code>total = 0</code>.`,`Цикл <code>for i in range(n):</code> — у тілі ім'я, вік, <code>p = price(age)</code>, виведення, <code>total += p</code>.`,`Після циклу — «Разом до сплати».`],
+k:`def price(age):
+    if age < 7:
+        return 0
+    elif age < 18:
+        return 60
+    else:
+        return 120
+
+n = int(input("Скільки відвідувачів? "))
+total = 0
+for i in range(___):
+    name = input("Ім'я: ")
+    age = int(input("Вік: "))
+    p = price(___)
+    print(f"{name}: {p} грн")
+    total += ___
+print("Разом до сплати:", ___, "грн")`,
+ch:[`<code>def discount(total, n):</code> — <code>if n &gt;= 4: return total * 0.9</code>, інакше <code>return total</code>.`,`<code>def is_even(n): return n % 2 == 0</code>, далі <code>if is_even(x):</code>.`]},
+19:{p:[`Зроби функцію <code>move(x, y)</code>: penup, goto, pendown.`,`Перед кожною фігурою — <code>move(...)</code> в інше місце.`,`Другу фігуру залий: fillcolor, begin_fill, виклик polygon, end_fill.`,`Третя фігура — ще один виклик polygon.`,`Напис: <code>t.write("...")</code>.`],
+k:`import turtle
+t = turtle.Turtle()
+t.speed(0)
+
+def polygon(n, size):
+    for i in range(n):
+        t.forward(size)
+        t.left(360 / n)
+
+def move(x, y):
+    t.penup()
+    t.goto(x, y)
+    t.___()
+
+move(-170, 0)
+t.color("tomato")
+polygon(3, 90)
+move(-40, 0)
+t.fillcolor("lightblue")
+t.begin_fill()
+polygon(___, 80)
+t.___()
+move(90, 0)
+polygon(___, 45)
+move(-120, -60)
+t.write("___", font=("Arial", 16, "bold"))
+turtle.done()`,
+ch:[`<code>for i in range(18):</code> — у тілі <code>polygon(4, 80)</code> і <code>t.left(20)</code>.`,`<code>for i in range(6):</code> — <code>branch(60)</code> і <code>t.left(60)</code>.`]},
+20:{p:[`У функції порівнюй <code>reply.strip().lower() == answer.lower()</code>.`,`У гілці else додай <code>return 0</code>.`,`Усі виклики — через <code>score += ask(...)</code>, додай ще два питання.`,`Порахуй відсоток: <code>round(score / 4 * 100)</code>.`,`Оцінку виведи через if/elif/else.`],
+k:`def ask(question, answer):
+    reply = input(question + " ")
+    if reply.___().___() == answer.lower():
+        print("Правильно!")
+        return 1
+    else:
+        print("Ні, правильна відповідь:", answer)
+        return ___
+
+score = 0
+score += ask("Скільки буде 7 * 8?", "56")
+score ___ ask("Столиця України?", "Київ")
+score += ask("Що виведе 17 // 5?", "___")
+score += ask("___", "8")
+percent = round(score / ___ * 100)
+print(f"Правильних відповідей: {score} з 4")
+print(f"Результат: {percent}%")
+if score == ___:
+    print("Відмінно!")
+elif score >= ___:
+    print("Добре!")
+else:
+    print("Спробуй ще раз")`,
+ch:[`Створи окремий файл і скопіюй туди функцію <code>ask</code>. Далі 6 рядків <code>score += ask(...)</code>.`,`<code>if random.randint(1, 2) == 1:</code> — спершу перше питання, інакше друге.`,`<code>start = time.time()</code> на початку, наприкінці <code>round(time.time() - start)</code>.`]}
+};
+LESSONS.forEach((l,i)=>{const h=HX[i];if(!h)return;l.hx={p:h.p,k:h.k};if(h.ch&&l.ch)h.ch.forEach((t,j)=>{if(l.ch[j])l.ch[j][2]=t})});
