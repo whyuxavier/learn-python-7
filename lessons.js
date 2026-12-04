@@ -1362,3 +1362,16 @@ else:
 ch:[`Створи окремий файл і скопіюй туди функцію <code>ask</code>. Далі 6 рядків <code>score += ask(...)</code>.`,`<code>if random.randint(1, 2) == 1:</code> — спершу перше питання, інакше друге.`,`<code>start = time.time()</code> на початку, наприкінці <code>round(time.time() - start)</code>.`]}
 };
 LESSONS.forEach((l,i)=>{const h=HX[i];if(!h)return;l.hx={p:h.p,k:h.k};if(h.ch&&l.ch)h.ch.forEach((t,j)=>{if(l.ch[j])l.ch[j][2]=t})});
+
+/* Для вчителя: відеоуроки Pi-stacja UA до тем курсу. v: [id відео, назва, [перший, останній урок] або [] — поза програмою] */
+const TV={pl:'PLk9k-DHb7pra9yfuJprAC-Prb4WXuKNwV',t:'Основи програмування',v:[
+ ['7kd_u5DSTlc','Сучасні мови програмування',[0,0]],
+ ['ESEmOi5P2gE','Середовище програмування для Python',[1,1]],
+ ['CIexGe0qxYc','Python: алфавіт і змінні',[2,3]],
+ ['frIm_glSOFY','Типи даних у Python',[4,5]],
+ ['ISJih7L30vg','Лінійні алгоритми в Python',[7,9]],
+ ['6QAzlKq0hNA','Розгалужені алгоритми в Python',[10,12]],
+ ['Sk39QQ__ENQ','Цикл for і функція range() у Python',[13,13]],
+ ['n2hFoFL21-Q','Цикл while у Python',[14,15]],
+ ['nBu8ggD7moA','Функції в Python',[18,18]],
+ ['6HFnzBp8Pf4','Програмний проєкт мовою Python',[20,20]]]};

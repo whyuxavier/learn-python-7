@@ -1507,6 +1507,20 @@ const LNK=a=>a.map(x=>'<a class="lk" href="'+x[0]+'" target="_blank" rel="noopen
 $('#bonus').innerHTML='<div class="card"><h2>Інструменти</h2><div class="lks">'+LNK(TOOLS)+'</div></div>'+
  '<div class="card"><h2>Безкоштовні відеокурси на YouTube</h2><div class="lks">'+LNK(VIDEO.filter(v=>!/· [89] клас$/.test(v[1])||v[1].endsWith('· '+COURSE.g+' клас')))+'</div></div>';
 
+/* ---------- для вчителя: відеоуроки Pi-stacja за темами (дані TV — у lessons.js) ---------- */
+{const tvL=r=>!r||!r.length?'Додатково, поза програмою курсу':(r[0]===r[1]?'Урок '+numIn(r[0]):'Уроки '+numIn(r[0])+'–'+numIn(r[1]));
+ $('#teach').innerHTML='<p class="syt">Відеоуроки Pi-stacja UA до тем курсу: можна показати на уроці або дати учням для повторення. Натисни відео — воно відкриється тут.</p>'+
+  '<div class="tvp" id="tvp" hidden></div><div class="tvl">'+TV.v.map(v=>'<button type="button" class="tvb" data-v="'+v[0]+'" aria-pressed="false"><img src="https://i.ytimg.com/vi/'+v[0]+'/mqdefault.jpg" alt="" loading="lazy" width="96" height="54" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(v[1])+'</b><span>'+esc(tvL(v[2]))+'</span></span></button>').join('')+'</div>'+
+  '<div class="lks"><a class="lk" href="https://www.youtube.com/playlist?list='+TV.pl+'" target="_blank" rel="noopener noreferrer"><b>Плейлист «'+esc(TV.t)+'»</b><span>Усі відео на YouTube-каналі Pi-stacja UA</span></a></div>';
+ const tvp=$('#tvp'),tvOff=()=>{tvp.innerHTML='';tvp.hidden=true;document.querySelectorAll('.tvb').forEach(b=>b.setAttribute('aria-pressed','false'))};
+ $('#teach').addEventListener('click',e=>{const b=e.target.closest('.tvb');if(!b)return;
+  if(b.getAttribute('aria-pressed')==='true'){tvOff();return}
+  tvOff();const v=TV.v.find(x=>x[0]===b.dataset.v);b.setAttribute('aria-pressed','true');
+  tvp.innerHTML='<div class="tvf"><iframe src="https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0&hl=uk" title="'+esc(v[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
+  tvp.hidden=false;tvp.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ $('#tdet').addEventListener('toggle',e=>{if(!e.target.open)tvOff()});
+ {const md=$('#modal');new MutationObserver(()=>{if(md.hidden)tvOff()}).observe(md,{attributes:true,attributeFilter:['hidden']})}}
+
 /* ---------- головна ---------- */
 function renderHome(){
  {const ex=store.get('exam',null);$('#qlist').innerHTML=QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q.self&&ex?Object.assign({},q,{d:'Найкращий результат: '+ex.best+' з 12. Можна пройти ще раз'}):q)).join('')}
