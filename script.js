@@ -1511,7 +1511,7 @@ $('#bonus').innerHTML='<div class="card"><h2>Інструменти</h2><div cla
 {const tvL=r=>!r||!r.length?'Додатково, поза програмою курсу':(r[0]===r[1]?'Урок '+numIn(r[0]):'Уроки '+numIn(r[0])+'–'+numIn(r[1]));
  $('#teach').innerHTML='<p class="syt">Відеоуроки Pi-stacja UA до тем курсу: можна показати на уроці або дати учням для повторення. Натисни відео — воно відкриється тут.</p>'+
   '<div class="tvp" id="tvp" hidden></div><div class="tvl">'+TV.v.map(v=>'<button type="button" class="tvb" data-v="'+v[0]+'" aria-pressed="false"><img src="https://i.ytimg.com/vi/'+v[0]+'/mqdefault.jpg" alt="" loading="lazy" width="96" height="54" onerror="this.style.visibility=\'hidden\'"><span><b>'+esc(v[1])+'</b><span>'+esc(tvL(v[2]))+'</span></span></button>').join('')+'</div>'+
-  '<div class="lks"><a class="lk" href="https://www.youtube.com/playlist?list='+TV.pl+'" target="_blank" rel="noopener noreferrer"><b>Плейлист «'+esc(TV.t)+'»</b><span>Усі відео на YouTube-каналі Pi-stacja UA</span></a></div>';
+  '<div class="lks"><a class="lk" href="https://www.youtube.com/playlist?list='+TV.pl+'" target="_blank" rel="noopener noreferrer"><b>Плейлист «'+esc(TV.t)+'»</b><span>Усі відео на YouTube-каналі Pi-stacja UA</span></a><a class="lk" href="https://vseosvita.ua/user/id2306166/library?id_folder=191832#vr-tag" target="_blank" rel="noopener noreferrer"><b>Матеріали на «Всеосвіті»</b><span>Розробки й матеріали до уроків для вчителя</span></a></div>';
  const tvp=$('#tvp'),tvOff=()=>{tvp.innerHTML='';tvp.hidden=true;document.querySelectorAll('.tvb').forEach(b=>b.setAttribute('aria-pressed','false'))};
  $('#teach').addEventListener('click',e=>{const b=e.target.closest('.tvb');if(!b)return;
   if(b.getAttribute('aria-pressed')==='true'){tvOff();return}
