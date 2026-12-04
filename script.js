@@ -1518,6 +1518,8 @@ $('#bonus').innerHTML='<div class="card"><h2>Інструменти</h2><div cla
   tvOff();const v=TV.v.find(x=>x[0]===b.dataset.v);b.setAttribute('aria-pressed','true');
   tvp.innerHTML='<div class="tvf"><iframe src="https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&rel=0&hl=uk" title="'+esc(v[1])+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>';
   tvp.hidden=false;tvp.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ $('#vidTx').textContent='Відеоуроки · '+TV.v.length;
+ $('#vidPill').onclick=()=>{$('#tdet').open=true;openInfo();setTimeout(()=>$('#tdet').scrollIntoView({block:'start',behavior:'smooth'}),60)};
  $('#tdet').addEventListener('toggle',e=>{if(!e.target.open)tvOff()});
  {const md=$('#modal');new MutationObserver(()=>{if(md.hidden)tvOff()}).observe(md,{attributes:true,attributeFilter:['hidden']})}}
 
