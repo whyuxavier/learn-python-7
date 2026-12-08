@@ -1349,7 +1349,7 @@ function fixHints(f){
 function fixHintsBind(){
  const ds=[...document.querySelectorAll('#p-tk .fxhints details')];if(!ds.length)return;
  const names=['де помилки','що не так','як виправити'];let opened=store.get('fxh:'+cur,-1);
- const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);d.querySelector('summary').textContent='Підказка '+(i+1)+': '+names[i]+(lk?' — після підказки '+i:'')});
+ const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);d.querySelector('summary').textContent='Підказка '+(i+1)});
  ds.forEach((d,i)=>{
   d.querySelector('summary').addEventListener('click',e=>{if(i>opened+1){e.preventDefault();toast('Спершу відкрий підказку '+i)}});
   d.addEventListener('toggle',()=>{if(d.open&&i>opened){opened=i;store.set('fxh:'+cur,i);sync()}});
@@ -1400,7 +1400,7 @@ function hintsHTML(l){
  if(l.hx){if(l.hx.p)a.push([' · план дій','<ol class="hxp">'+l.hx.p.map(x=>'<li>'+x+'</li>').join('')+'</ol>']);
   if(l.hx.k)a.push([' · каркас коду','<p>Заміни <code>___</code> на потрібний код.</p><pre class="hxk"><code>'+hlPy(l.hx.k)+'</code></pre>'])}
  if(!a.length)return '';
- return '<div class="hints">'+a.map((h,i)=>'<details><summary data-n="'+h[0]+'">Підказка '+(i+1)+h[0]+'</summary>'+h[1]+'</details>').join('')+'</div>';
+ return '<div class="hints">'+a.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary>'+h[1]+'</details>').join('')+'</div>';
 }
 function renderLesson(){
  const l=L(),d=done.includes(cur);
@@ -1899,7 +1899,7 @@ function shellBind(){
 /* ---------- підказки відкриваються по черзі ---------- */
 function hintsBind(){
  const ds=[...document.querySelectorAll('#p-tk .hints:not(.fxhints) details')];let opened=store.get('hn:'+cur,-1);
- const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);{const sm=d.querySelector('summary');sm.textContent='Підказка '+(i+1)+(lk?' — після підказки '+i:(sm.dataset.n||''))}});
+ const sync=()=>ds.forEach((d,i)=>{const lk=i>opened+1;d.classList.toggle('lk',lk);d.querySelector('summary').textContent='Підказка '+(i+1)});
  ds.forEach((d,i)=>{
   d.querySelector('summary').addEventListener('click',e=>{if(i>opened+1){e.preventDefault();toast('Спершу відкрий підказку '+i)}});
   d.addEventListener('toggle',()=>{if(d.open&&i>opened){opened=i;store.set('hn:'+cur,i);sync()}});
