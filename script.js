@@ -97,10 +97,21 @@ function hlPy(s){
 /* ---------- файли уроку ---------- */
 const L=()=>LESSONS[cur];
 const codeKey=i=>'code:'+i;
+/* завдання з навмисними помилками: вмикаються перемикачем у панелі керування, за замовчуванням вимкнені */
+function bugsOn(){return !!store.get('bugs',0)}
+/* заготовка без навмисних помилок: «було» → «треба» з опису помилок */
+function cleanCode(l){
+ const c=l.c||'';if(!l.fix||!l.fix.e)return c;
+ const L=c.split('\n');
+ l.fix.e.forEach(e=>{if(L[e.l-1]===e.w)L[e.l-1]=e.r;else{const k=L.indexOf(e.w);if(k>=0)L[k]=e.r}});
+ return L.join('\n');
+}
+/* при вимкнених помилках незмінена заготовка з помилками замінюється чистою */
+try{if(!bugsOn())LESSONS.forEach((l,i)=>{if(!l.fix)return;const v=store.get('code:'+i,null);if(v&&v.length===1&&v[0][1]===l.c)store.del('code:'+i)})}catch(e){}
 function starterFiles(i){
  const l=LESSONS[i];
  if(l.from!==undefined){const p=store.get(codeKey(l.from),null);if(p&&p.length&&p[0][1].trim())return JSON.parse(JSON.stringify(p))}
- return l.files?JSON.parse(JSON.stringify(l.files)):[[l.pgz?'game.py':'main.py',l.c||'']];
+ return l.files?JSON.parse(JSON.stringify(l.files)):[[l.pgz?'game.py':'main.py',(l.fix&&!bugsOn()?cleanCode(l):l.c)||'']];
 }
 function getFiles(i){const v=store.get(codeKey(i),null);return (v&&v.length)?v:starterFiles(i)}
 let files=[];
@@ -1329,7 +1340,7 @@ const EXS=l=>l.exs||[{c:l.ex||''}];
          i: дані для input(), o: що має бути у виведенні, x: правила для коду,
          g: віконна програма / turtle — перевіряється лише запис і правила, l: рядки з помилками} */
 const fxKey=i=>'fx:'+i;
-const fxPending=i=>{const l=LESSONS[i];return !!(l&&l.fix)&&!shared&&!done.includes(i)&&!store.get(fxKey(i),0)};
+const fxPending=i=>{const l=LESSONS[i];return !!(l&&l.fix)&&bugsOn()&&!shared&&!done.includes(i)&&!store.get(fxKey(i),0)};
 const fxNorm=s=>String(s).toLowerCase().replace(/[ \t]+/g,' ').replace(/ ?\n ?/g,'\n');
 const fxHas=(p,out)=>p instanceof RegExp?p.test(out):fxNorm(out).includes(fxNorm(p));
 const FXI='<svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg>';
@@ -1415,7 +1426,7 @@ function renderLesson(){
  (l.err?'<details class="more"><summary>Часті помилки</summary><ul>'+l.err.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'</div>'+quizHTML(l)+
  '<button class="btn pr tonext" id="toTask">До завдання →</button></div>'+
  '<div class="lp" id="p-tk" role="tabpanel" aria-labelledby="t-tk">'+
- (fxPending(cur)?fixHTML(l):'')+'<div class="card task"'+(fxPending(cur)?' hidden':'')+'>'+(l.fix&&!shared?'<p class="stp ok">'+CHECK+'Помилки виправлено · Крок 2 з 2</p>':'')+'<p class="tq">'+esc(l.task)+'</p>'+
+ (fxPending(cur)?fixHTML(l):'')+'<div class="card task"'+(fxPending(cur)?' hidden':'')+'>'+(l.fix&&!shared&&bugsOn()?'<p class="stp ok">'+CHECK+'Помилки виправлено · Крок 2 з 2</p>':'')+'<p class="tq">'+esc(l.task)+'</p>'+
  (l.io?'<h3 class="sub">Як має працювати</h3><pre class="io">'+esc(l.io)+'</pre>':'')+
  '<h3 class="sub">Вимоги</h3><ul class="chk">'+
   l.ok.map((x,i)=>'<li'+((AUTO[cur]||[])[i]?' class="au" title="Перевіряється автоматично"':' class="tc" title="Зараховується під час здачі роботи, перевіряє вчитель"')+'><label><input type="checkbox" data-c="'+i+'" disabled tabindex="-1"><span>'+x+((AUTO[cur]||[])[i]?AUTO_ICON:'<small class="tcl">'+(/^Роботу здано/.test(x)?'після здачі':'перевіряє вчитель')+'</small>')+'</span></label></li>').join('')+'</ul>'+
@@ -1646,6 +1657,15 @@ if(ui.er)setEr(ui.er);if(ui.eh)setEh(ui.eh);
 $('#schB').hidden=!SCH;$('#schB').onclick=()=>openInfo();
 $('#schT').checked=SCH;
 $('#acT').checked=AC.on;$('#acT').onchange=e=>{AC.on=e.target.checked};
+/* перемикач «Завдання з помилками»: незмінену заготовку уроку міняємо на відповідну версію */
+$('#bugT').checked=bugsOn();
+$('#bugT').onchange=e=>{
+ const on=e.target.checked;
+ LESSONS.forEach((l,i)=>{if(!l.fix)return;const v=store.get(codeKey(i),null);if(v&&v.length===1&&v[0][1]===(on?cleanCode(l):l.c))store.del(codeKey(i))});
+ store.set('bugs',on?1:0);
+ try{if(R.running)stopCode();file=0;files=getFiles(cur);renderLesson();loadEditor()}catch(x){}
+ toast(on?'Завдання з помилками увімкнено':'Завдання з помилками вимкнено');
+};
 $('#schT').onchange=e=>{try{if(e.target.checked){localStorage.setItem(SKEY,'1');wipe(localStorage)}else localStorage.removeItem(SKEY)}catch(x){}location.reload()};
 $('#pSave').onclick=()=>{
  const data={};keysOf(ST).forEach(k=>{data[k.slice(K.length)]=ST.getItem(k)});
