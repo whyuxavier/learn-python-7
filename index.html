@@ -119,6 +119,14 @@
 <label class="fl" for="shk">Клас</label>
 <input class="fi" id="shk" maxlength="10" autocomplete="off" list="shkl" placeholder="7-А">
 <datalist id="shkl"><option value="7-А"><option value="7-Б"><option value="7-В"><option value="7-Г"><option value="7-Д"></datalist>
+<details class="rfl" id="rfl"><summary>Рефлексія <small>за бажанням</small></summary>
+<p class="rq">Наскільки складним було завдання?</p>
+<div class="chips" id="rfc" role="radiogroup" aria-label="Складність"><button type="button" data-v="1">Легко</button><button type="button" data-v="2">Нормально</button><button type="button" data-v="3">Складно</button><button type="button" data-v="4">Дуже складно</button></div>
+<p class="rq">Як ти впорався?</p>
+<div class="chips" id="rfh" role="radiogroup" aria-label="Допомога"><button type="button" data-v="1">Сам</button><button type="button" data-v="2">З підказками</button><button type="button" data-v="3">З допомогою вчителя чи друга</button></div>
+<label class="fl" for="rft">Що було найважче, що нового дізнався або що хочеш запитати вчителя?</label>
+<textarea class="fi" id="rft" maxlength="300" rows="3"></textarea>
+</details>
 <button class="btn pr" id="shgo">Здати роботу</button>
 <div id="shres" hidden>
 <p class="shsc" id="shsc"></p>

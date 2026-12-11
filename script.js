@@ -1410,22 +1410,24 @@ function hintsHTML(l){
  const a=(l.hints||[]).map(h=>['','<p>'+h+'</p>']);
  if(l.hx){if(l.hx.p)a.push([' · план дій','<ol class="hxp">'+l.hx.p.map(x=>'<li>'+x+'</li>').join('')+'</ol>']);
   if(l.hx.k)a.push([' · каркас коду','<p>Заміни <code>___</code> на потрібний код.</p><pre class="hxk"><code>'+hlPy(l.hx.k)+'</code></pre>'])}
- if(!a.length)return '';
- return '<div class="hints">'+a.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary>'+h[1]+'</details>').join('')+'</div>';
+ const bl='<p class="bookl">'+BOOKI+'Не пам\'ятаєш, як це працює? <a href="#" data-book="th">Пояснення</a> · <a href="#" data-book="cm">Команди</a> · <a href="#" data-book="ex">Приклади</a>'+(l.err?' · <a href="#" data-book="err">Часті помилки</a>':'')+'</p>';
+ if(!a.length)return bl;
+ return '<div class="hints">'+a.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary>'+h[1]+'</details>').join('')+'</div>'+bl;
 }
 function renderLesson(){
  const l=L(),d=done.includes(cur);
  $('#lesson').innerHTML=
- '<div class="lp" id="p-th" role="tabpanel" aria-labelledby="t-th">'+
- '<div class="lhd"><h2 class="t">'+esc(l.t)+'</h2>'+(l.sit?'<p class="sit">'+l.sit+'</p>':'')+'</div>'+
+ '<div class="lp book" id="p-th" role="dialog" aria-label="Теорія уроку">'+
+ '<div class="bkh"><span>Теорія</span><b>'+esc(l.t)+'</b><button class="btn bkx" id="bkX" aria-label="Закрити теорію" title="Закрити (Esc)">✕</button></div>'+
  (l.need?'<div class="card need"><h3 class="sh">Що треба знати</h3>'+l.need.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div>').join('')+'</div>':'')+
- '<div class="card th">'+l.th.replace('[[shell]]',shellHTML())+
- '<h3 class="sh">Команди</h3>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div>').join('')+
- '<h3 class="sh">'+(EXS(l).length>1?'Приклади':'Приклад')+'</h3>'+EXS(l).map((x,k,a)=>'<div class="exh'+(k?' nx':'')+'"><h4>'+(x.t?esc(x.t):a.length>1?'Приклад '+(k+1):'')+'</h4><div class="acts">'+(l.pgz||l.noRun?'':'<button class="btn" data-run="'+k+'" title="Запустити приклад">'+PLAY+'Запустити</button>')+'<button class="btn" data-cp="'+k+'">Копіювати</button></div></div>'+(x.d?'<p class="exd">'+x.d+'</p>':'')+'<pre><code>'+hlPy(x.c)+'</code></pre>').join('')+
+ '<div class="card th" id="bk-th">'+l.th.replace('[[shell]]',shellHTML())+
+ '<h3 class="sh" id="bk-cm">Команди</h3>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div>').join('')+
+ '<h3 class="sh" id="bk-ex">'+(EXS(l).length>1?'Приклади':'Приклад')+'</h3>'+EXS(l).map((x,k,a)=>'<div class="exh'+(k?' nx':'')+'"><h4>'+(x.t?esc(x.t):a.length>1?'Приклад '+(k+1):'')+'</h4><div class="acts">'+(l.pgz||l.noRun?'':'<button class="btn" data-run="'+k+'" title="Запустити приклад">'+PLAY+'Запустити</button>')+'<button class="btn" data-cp="'+k+'">Копіювати</button></div></div>'+(x.d?'<p class="exd">'+x.d+'</p>':'')+'<pre><code>'+hlPy(x.c)+'</code></pre>').join('')+
  (l.how?'<details class="more"><summary>Розбір прикладів</summary>'+l.how.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div>').join('')+'</details>':'')+
- (l.err?'<details class="more"><summary>Часті помилки</summary><ul>'+l.err.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'</div>'+quizHTML(l)+
- '<button class="btn pr tonext" id="toTask">До завдання →</button></div>'+
+ (l.err?'<details class="more" id="bk-err"><summary>Часті помилки</summary><ul>'+l.err.map(x=>'<li>'+x+'</li>').join('')+'</ul></details>':'')+'</div>'+quizHTML(l)+
+ '<button class="btn pr tonext" id="toTask">Закрити теорію</button></div>'+
  '<div class="lp" id="p-tk" role="tabpanel" aria-labelledby="t-tk">'+
+ '<div class="lhd"><h2 class="t">'+esc(l.t)+'</h2>'+(l.sit?'<p class="sit">'+l.sit+'</p>':'')+'</div>'+
  (fxPending(cur)?fixHTML(l):'')+'<div class="card task"'+(fxPending(cur)?' hidden':'')+'>'+(l.fix&&!shared&&bugsOn()?'<p class="stp ok">'+CHECK+'Помилки виправлено · Крок 2 з 2</p>':'')+'<p class="tq">'+esc(l.task)+'</p>'+
  (l.io?'<h3 class="sub">Як має працювати</h3><pre class="io">'+esc(l.io)+'</pre>':'')+
  '<h3 class="sub">Вимоги</h3><ul class="chk">'+
@@ -1439,8 +1441,9 @@ function renderLesson(){
  '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?CHECK+'Виконано':'Завершити')+'</button>'+
  '<button class="btn pr" id="next">'+(cur===N-1?'На головну →':'Далі →')+'</button></div></div>';
- setTab(tabs[cur]||'th',true);
- $('#toTask').onclick=()=>setTab('tk');fixBind();fxBanner();
+ setTab('tk',true);
+ $('#toTask').onclick=()=>setTab('tk');$('#bkX').onclick=()=>setTab('tk');
+ document.querySelectorAll('#lesson [data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.book)});fixBind();fxBanner();
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>cur===N-1?showHome():go(cur+1);
  $('#mark').onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):done.concat(cur);store.set('done',done);renderNav();renderLesson();toast(done.includes(cur)?'Урок завершено':'Позначку знято')};
  document.querySelectorAll('#p-th [data-run]').forEach(b=>b.onclick=()=>runCode(EXS(l)[+b.dataset.run].c));
@@ -1468,19 +1471,27 @@ function go(i){
 $('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b)return;if(!b.dataset.home)hideSide();if(b.dataset.home==='test'){closeMenu();location.hash='test';return}if(b.dataset.home){closeMenu();showHome();if(b.dataset.home==='quests'){$('#qdet').open=true;openInfo()}}else go(+b.dataset.i)};
 
 /* ---------- вкладки «Теорія | Завдання» ---------- */
-const tabs=store.get('ltab',{}),tpos={};let ltab='th';
+/* «Завдання» — основний вміст уроку; «Теорія» — книжечка, що відкривається панеллю збоку */
+const BOOKI='<svg class="bki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>';
+let ltab='tk';
 function setTab(t,fresh){
- const lw=$('#lw');
- if(!fresh)tpos[ltab]=lw.scrollTop;
- ltab=t;tabs[cur]=t;store.set('ltab',tabs);
- document.querySelectorAll('#ltabs .tab').forEach(b=>{const on=b.dataset.t===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;b.innerHTML=(b.dataset.t==='th'?'Теорія':'Завдання')+(b.dataset.t==='tk'&&done.includes(cur)?'<i aria-label="виконано"></i>':'')});
- document.querySelectorAll('#lesson .lp').forEach(p=>p.hidden=p.id!=='p-'+t);
- if(fresh){tpos.th=tpos.tk=0}
- if(matchMedia('(max-width:1100px)').matches){if(!fresh){const y=lw.getBoundingClientRect().top+scrollY-56;if(scrollY>y)scrollTo(0,y)}}
- else lw.scrollTop=tpos[t]||0;
+ ltab=t;const open=t==='th';
+ const hd=document.querySelector('header');document.documentElement.style.setProperty('--bk-top',(hd?Math.max(0,hd.getBoundingClientRect().bottom):64)+'px');
+ document.body.classList.toggle('bookon',open);
+ const th=$('#p-th'),tk=$('#p-tk');if(tk)tk.hidden=false;if(th)th.hidden=!open;
+ const bt=$('#t-th'),tt=$('#t-tk');
+ if(tt){tt.setAttribute('aria-selected','true');tt.tabIndex=0;tt.innerHTML='Завдання'+(done.includes(cur)?'<i aria-label="виконано"></i>':'')}
+ if(bt){bt.setAttribute('aria-selected','false');bt.setAttribute('aria-pressed',open);bt.classList.toggle('on',open);bt.innerHTML=BOOKI+'Теорія'}
+ if(open&&th)th.scrollTop=0;
 }
-$('#ltabs').onclick=e=>{const b=e.target.closest('.tab');if(b&&b.dataset.t!==ltab)setTab(b.dataset.t)};
-$('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(ltab==='th'?'tk':'th');$('#t-'+ltab).focus()}};
+function openBook(sec){
+ setTab('th');const el=$('#bk-'+sec),th=$('#p-th');if(!el||!th)return;
+ if(el.tagName==='DETAILS')el.open=true;
+ th.scrollTop=el.getBoundingClientRect().top-th.getBoundingClientRect().top+th.scrollTop-56;
+}
+$('#ltabs').onclick=e=>{const b=e.target.closest('.tab');if(!b)return;if(b.dataset.t==='th')setTab(ltab==='th'?'tk':'th');else setTab('tk')};
+$('#ltabs').onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setTab(ltab==='th'?'tk':'th')}};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ltab==='th'&&!document.querySelector('dialog[open]')){setTab('tk')}});
 
 /* ---------- бонус ---------- */
 const TOOLS=[
@@ -1713,7 +1724,7 @@ try{localStorage.removeItem('lp:queue');localStorage.removeItem('lp:sheet')}catc
 function openShare(){
  $('#shl').textContent=L().t;
  $('#shk').value=store.get('klas','');
- $('#shn').value=store.get('name','');$('#shres').hidden=true;$('#shgo').style.display='';shm.hidden=false;$('#shn').focus();
+ $('#shn').value=store.get('name','');document.querySelectorAll('#rfl .on').forEach(b=>b.classList.remove('on'));$('#rft').value='';$('#rfl').open=false;$('#shres').hidden=true;$('#shgo').style.display='';shm.hidden=false;$('#shn').focus();
 }
 function closeShare(){shm.hidden=true;$('#share').focus()}
 const mm=$('#mm'),moreB=$('#more');
@@ -1740,12 +1751,17 @@ $('#shgo').onclick=async()=>{
  store.set('name',n);store.set('klas',kl);$('#shk').value=kl;
  const g=gradeOf(cur,files);
  const o={n,k:kl,l:cur,d:Date.now(),f:files.map(f=>[f[0],f[1]]),v:COURSE.ver||1,s:g.s,m:g.miss};
+ const rc=+(($('#rfc .on')||{}).dataset||{}).v||0,rh=+(($('#rfh .on')||{}).dataset||{}).v||0,rt=$('#rft').value.trim().slice(0,300);
+ if(rc||rh||rt)o.r={c:rc,h:rh,t:rt};
  const link=location.origin+location.pathname+'#s='+await pack(o);
  $('#shu').value=link;
  $('#shsc').textContent='Бал за вимогами: '+g.s+' з 12'+(g.miss.length?'. Не виконано: '+g.miss.join(', '):'. Усі вимоги виконано!');
  $('#shres').hidden=false;$('#shgo').style.display='none';$('#shcp').focus();
  if(!store.get('sub:'+cur,0)){store.set('sub:'+cur,1);evalChecks(true)}
 };
+/* рефлексія: необов'язкові чипи — повторний клік знімає вибір */
+document.querySelectorAll('#rfl .chips').forEach(g=>g.onclick=e=>{const b=e.target.closest('button');if(!b)return;const was=b.classList.contains('on');g.querySelectorAll('button').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-checked','false')});if(!was){b.classList.add('on');b.setAttribute('aria-checked','true')}$('#shres').hidden=true;$('#shgo').style.display=''});
+$('#rft').oninput=()=>{$('#shres').hidden=true;$('#shgo').style.display=''};
 $('#shcp').onclick=()=>copyText($('#shu').value).then(()=>toast('Посилання скопійовано'),()=>{$('#shu').select();toast('Скопіюй вручну: Ctrl+C')});
 
 async function openShared(s){
@@ -1757,11 +1773,16 @@ async function openShared(s){
  }catch(e){toast(e&&e.message==='old'?'Онови браузер, щоб відкрити роботу':'Посилання пошкоджене');history.replaceState(null,'',location.pathname+location.search);route();return}
  if(R.running)stopCode();
  shm.hidden=true;
- shared={n:String(o.n||'Без імені').slice(0,60),k:String(o.k||'').slice(0,10),s:Number.isInteger(o.s)&&o.s>=1&&o.s<=12?o.s:0,m:Array.isArray(o.m)?o.m.filter(Number.isInteger).slice(0,12):[],l:o.l,d:o.d,v:o.v||1,f:o.f.slice(0,20).map(f=>[String(f[0]||'main.py').slice(0,40),String(f[1]||'')])};
+ shared={r:o.r&&typeof o.r==='object'?{c:+o.r.c||0,h:+o.r.h||0,t:String(o.r.t||'').slice(0,300)}:null,n:String(o.n||'Без імені').slice(0,60),k:String(o.k||'').slice(0,10),s:Number.isInteger(o.s)&&o.s>=1&&o.s<=12?o.s:0,m:Array.isArray(o.m)?o.m.filter(Number.isInteger).slice(0,12):[],l:o.l,d:o.d,v:o.v||1,f:o.f.slice(0,20).map(f=>[String(f[0]||'main.py').slice(0,40),String(f[1]||'')])};
  document.body.classList.remove('home');document.body.classList.add('sv');snowSync();closeMenu();
  cur=shared.l;files=shared.f.map(f=>[f[0],f[1]]);file=0;ta.readOnly=true;
  renderShared();loadEditor();CON.clear();TK.reset();TT.reset();R.ui();window.scrollTo(0,0);
  preloadPy();
+}
+function reflHTML(r){
+ if(!r||!(r.c||r.h||r.t))return '';
+ const C=['','Легко','Нормально','Складно','Дуже складно'],H=['','Сам','З підказками','З допомогою вчителя чи друга'];
+ return '<div class="card rfv"><h3 class="sub">Рефлексія учня</h3>'+(r.c?'<p><span>Складність:</span> <b class="lv'+r.c+'">'+C[r.c]+'</b></p>':'')+(r.h?'<p><span>Як упорався:</span> <b>'+H[r.h]+'</b></p>':'')+(r.t?'<blockquote>'+esc(r.t)+'</blockquote>':'')+'</div>';
 }
 function renderShared(){
  const l=LESSONS[shared.l],dt=shared.d?new Date(shared.d).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
@@ -1769,7 +1790,7 @@ function renderShared(){
  '<div class="acts"><button class="btn pr" id="svEd">Відкрити в редакторі</button><button class="btn" id="svX">Закрити перегляд</button></div></div>'+
  (shared.v!==(COURSE.ver||1)?'<div class="card task"><p>Робота з попередньої версії курсу: завдання уроку відтоді змінилося.</p></div>':'<div class="card task"><p class="tq">'+esc(l.task)+'</p>'+
  (l.io?'<h3 class="sub">Як має працювати</h3><pre class="io">'+esc(l.io)+'</pre>':'')+
- '<h3 class="sub">Вимоги</h3><ul>'+l.ok.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>');
+ '<h3 class="sub">Вимоги</h3><ul>'+l.ok.map(x=>'<li>'+x+'</li>').join('')+'</ul></div>')+reflHTML(shared.r);
  $('#lw').scrollTop=0;pgzUI(l);
  let armed=false;
  $('#svEd').onclick=e=>{
