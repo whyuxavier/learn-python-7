@@ -35,7 +35,7 @@ const N=LESSONS.length;
 /* у курсі 8 класу зберігаємо прогрес 9 класу зі спільного курсу, доки його не забере курс 9 класу */
 if(COURSE.g===8)try{const L=localStorage;if(L.getItem('lpy:done9')===null){const d=JSON.parse(L.getItem('lpy:done')||'[]');L.setItem('lpy:done9',JSON.stringify(Array.isArray(d)?d.filter(x=>x>=16):[]));L.setItem('lpy:cur9',L.getItem('lpy:cur')||'0')}}catch(e){}
 /* нова версія уроків: старий код, відмітки й прогрес стосувалися інших завдань — прибираємо їх */
-if(store.get('lv',1)!==(COURSE.ver||1)){try{keysOf(ST).forEach(k=>{if(/^(code|chk):|^(done|cur|ltab)$/.test(k.slice(K.length)))ST.removeItem(k)})}catch(e){}store.set('lv',COURSE.ver||1)}
+if(store.get('lv',1)!==(COURSE.ver||1)){try{keysOf(ST).forEach(k=>{if(/^(code|chk|fx|tr|sub|qz|q):|^(done|cur|ltab)$/.test(k.slice(K.length)))ST.removeItem(k)})}catch(e){}store.set('lv',COURSE.ver||1)}
 let cur=store.get('cur',0),done=store.get('done',[]).filter(i=>i>=0&&i<N),file=0;
 if(!(cur>=0&&cur<N))cur=0;
 const $=s=>document.querySelector(s);
@@ -1407,6 +1407,7 @@ function renderLesson(){
  $('#lesson').innerHTML=
  '<div class="lp" id="p-th" role="tabpanel" aria-labelledby="t-th">'+
  '<div class="lhd"><h2 class="t">'+esc(l.t)+'</h2>'+(l.sit?'<p class="sit">'+l.sit+'</p>':'')+'</div>'+
+ (l.need?'<div class="card need"><h3 class="sh">Що треба знати</h3>'+l.need.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div>').join('')+'</div>':'')+
  '<div class="card th">'+l.th.replace('[[shell]]',shellHTML())+
  '<h3 class="sh">Команди</h3>'+l.cm.map(c=>'<div class="cmd"><code>'+esc(c[0])+'</code><span>'+c[1]+'</span></div>').join('')+
  '<h3 class="sh">'+(EXS(l).length>1?'Приклади':'Приклад')+'</h3>'+EXS(l).map((x,k,a)=>'<div class="exh'+(k?' nx':'')+'"><h4>'+(x.t?esc(x.t):a.length>1?'Приклад '+(k+1):'')+'</h4><div class="acts">'+(l.pgz||l.noRun?'':'<button class="btn" data-run="'+k+'" title="Запустити приклад">'+PLAY+'Запустити</button>')+'<button class="btn" data-cp="'+k+'">Копіювати</button></div></div>'+(x.d?'<p class="exd">'+x.d+'</p>':'')+'<pre><code>'+hlPy(x.c)+'</code></pre>').join('')+
@@ -1550,6 +1551,7 @@ const STI={
  file:'<svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
  calc:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 16h.01M12 16h.01M15.5 16h.01"/></svg>',
  branch:'<svg viewBox="0 0 24 24"><path d="M12 3v6M12 9l-6 6v5M12 9l6 6v5"/><circle cx="12" cy="9" r="1.5"/></svg>',
+ paint:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>',
  str:'<svg viewBox="0 0 24 24"><path d="M4 18l4.5-12L13 18M5.7 14h5.6M15 13.5a2.5 2.5 0 1 1 5 0V18M20 15.5c-3.5 0-5 .4-5 1.6S16 18.6 17.5 18c1.4-.6 2.5-1.5 2.5-2.5"/></svg>'
 };
 /* окреме посилання на кожен урок: …/#urok-1; старі адреси #8-urok-N і #9-urok-N теж працюють */
@@ -1913,7 +1915,7 @@ function gradeExam(n,t){return Math.max(1,Math.round(n/t*12))}
 function renderExam(){
  const best=store.get('exam',null),v=$('#examv');
  v.innerHTML='<div class="hm"><section class="sec ex"><a class="btn" href="./" id="exBack">← На головну</a>'+
-  '<h2 class="exh2">Підсумковий тест · 7 клас</h2><p class="ld">'+EXAMQ.length+' питань з усього курсу: команди, типи даних, оператори, умови, цикли, рядки й модулі. Відповідай на всі, а потім натисни «Завершити тест». Оцінка — за 12-бальною шкалою.</p>'+
+  '<h2 class="exh2">Підсумковий тест · 7 клас</h2><p class="ld">'+EXAMQ.length+' питань з усього курсу: команди, типи даних, умови, підпрограми, вікна, події й графіка. Відповідай на всі, а потім натисни «Завершити тест». Оцінка — за 12-бальною шкалою.</p>'+
   (best?'<p class="exb">Найкращий результат: <b>'+best.best+' з 12</b> (правильних '+best.bn+' з '+best.t+')</p>':'')+
   '<div class="exq" id="exq">'+EXAMQ.map((q,k)=>qHTML(q,'e'+k,k+1)).join('')+'</div>'+
   '<div class="card exr" id="exr" hidden></div>'+

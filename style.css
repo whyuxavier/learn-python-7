@@ -415,7 +415,8 @@ body.dragy{user-select:none;cursor:row-resize}.dragy iframe{pointer-events:none}
 /* ---------- урок: менше рамок ---------- */
 .lhd{padding:2px 4px}
 .lhd .sit{color:var(--tx);opacity:.82}
-.card.th .sh{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin:24px 0 6px;font-weight:600}
+.card.need{border-left:4px solid var(--ac2);padding-top:10px;padding-bottom:10px}.card.need .sh{margin:0 0 4px!important}
+.card.th .sh,.card.need .sh{font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ac);margin:24px 0 6px;font-weight:600}
 .exh h4{margin:0;font-size:15px;font-weight:600}
 details.more{margin-top:16px;border-top:1px solid var(--bd);padding-top:4px}
 details.more>summary{cursor:pointer;padding:8px 0;font-weight:600;color:var(--ac);list-style:none;display:flex;align-items:center;gap:6px}
