@@ -7,6 +7,14 @@
 const COURSE={g:7,key:'lpy7:',url:'https://whyuxavier.github.io/learn-python-7/',
  other:{g:8,url:'../learn-python-8/'},next:{g:8,url:'../learn-python-8/'},links:{8:'../learn-python-8/',9:'../learn-python-9/'},
  title:'Python з нуля',zero:true,ver:2,qAt:-1,
+  /* самоперевірка наприкінці розділу: тест відкривається в новій вкладці; k — ключ збереження тесту (зірки) */
+ checks:[
+  {at:7,u:'https://whyuxavier.github.io/it-maysternia/apps/linear7/',t:'Лінійні програми: що виведе програма?',d:'print, змінні, типи, input і f-рядки',k:'linear7.v1'},
+  {at:10,u:'https://whyuxavier.github.io/it-maysternia/apps/branch7/',t:'Розгалуження: що виведе програма?',d:'Порівняння, if, else, elif і вкладені умови',k:'branch7.v1'},
+  {at:13,u:'https://whyuxavier.github.io/it-maysternia/apps/func7/',t:'Підпрограми: що виведе програма?',d:'def, параметри, return і вікторина',k:'func7.v1'},
+  {at:18,u:'https://whyuxavier.github.io/it-maysternia/apps/win7/',t:'Вікна й події: що покаже tkinter?',d:'Кнопки, поля, події й вікна повідомлень',k:'win7.v1'},
+  {at:20,u:'https://whyuxavier.github.io/it-maysternia/apps/canvas7/',t:'Полотно: що намалює Canvas?',d:'Лінії, фігури, кольори й клік мишею',k:'canvas7.v1'}
+ ],
  stages:[['Старт','start',0,2],['Лінійні проєкти','data',3,7],['Розгалуження','branch',8,10],['Підпрограми','fn',11,13],['Вікна й події','win',14,18],['Графіка','paint',19,20]],
  mk:["алгоритм ранку в коді","калькулятор в оболонці","шкільне оголошення","картка профілю","паспорт товару","квитки в кіно","чек покупки","годинник і решта","перевірка атракціону","парне чи непарне","порадник погоди","шкільне радіо","каса музею","міні-вікторина","табличка кабінету","привітайко","клікер","вхід у гру","калькулятор покупок","будиночок","зимова листівка"]};
 
