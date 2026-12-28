@@ -102,6 +102,13 @@ const page=(o)=>`<!DOCTYPE html>
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.desc)}">
 <meta property="og:url" content="${o.url}">
+<meta property="og:site_name" content="ІТ-Майстерня">
+<meta property="og:image" content="https://whyuxavier.github.io/learn-python-7/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Python з нуля, 7 клас">
+<meta name="twitter:card" content="summary_large_image">
 ${ICON}
 <link href="https://fonts.cdnfonts.com/css/fixel-display" rel="stylesheet">
 <style>${CSS}</style>
