@@ -1523,7 +1523,7 @@ const GO='<svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>';
 const QUESTS=[
  {u:'#test',self:1,t:'Підсумковий тест · 7 клас',d:'Усі теми курсу: оцінка за 12-бальною шкалою й пояснення до кожного питання',m:-1,i:PYLOGO},
  {u:'https://whyuxavier.github.io/python-quiz/',t:'Підсумковий квест: Python-змійка',d:'8 клас, квест з рівнями, базові конструкції, Tkinter',m:0,i:PYLOGO},
- {u:'https://whyuxavier.github.io/it-maysternia/apps/python-quest-9/',t:'Підсумковий квест: Основи Python',d:'9 клас, random, списки, словники, Turtle, Tkinter',m:1,i:PYLOGO},
+ {u:'https://whyuxavier.github.io/it-maysternia/test/python-test-9/',t:'Підсумковий квест: Основи Python',d:'9 клас, random, списки, словники, Turtle, Tkinter',m:1,i:PYLOGO},
  {u:'https://whyuxavier.github.io/it-maysternia/apps/bug-storm/',t:'Баг-шторм',d:'Гра й тест: виправ помилки в коді Python',i:'<svg viewBox="0 0 24 24" style="stroke:none"><path d="M9 6.5a3 3 0 0 1 6 0z" fill="#f0c75e"/><rect x="6.5" y="7.5" width="11" height="13" rx="5.5" fill="#6f8ad6"/><path d="M12 8.5v11" stroke="#fff" stroke-width="1.4"/><path d="M6.5 11H3.5M6.5 15H3M7.5 19l-2.5 2M17.5 11h3M17.5 15h3.5M16.5 19l2.5 2M10 4.5 8.5 2.5M14 4.5l1.5-2" stroke="#6f8ad6" stroke-width="1.6" stroke-linecap="round"/><circle cx="9.5" cy="12" r="1" fill="#fff"/><circle cx="14.5" cy="16" r="1" fill="#fff"/></svg>'}];
 /* самоперевірка наприкінці розділу (тест на тому ж домені — зірки читаємо з його збереження) */
 const CHKI='<svg viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>';
