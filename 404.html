@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Сторінку не знайдено</title>
+<script>
+/* старі адреси уроків (uroky/…) → нові (lesson/…) */
+(function(){
+  var DIR={"uroky": "lesson"},MOVED={"lesson": {"shcho-take-prohrama": "0-what-is-a-program", "idle-python": "1-idle", "print-u-python": "2-print", "zminni-u-python": "3-variables", "typy-danykh-python": "4-data-types", "input-u-python": "5-input", "f-riadky-python": "6-f-strings", "aryfmetychni-operatsii-python": "7-arithmetic", "true-false-python": "8-true-false", "if-else-python": "9-if-else", "elif-python": "10-elif", "pidprohramy-python": "11-functions", "parametry-return-python": "12-parameters-and-return", "proiekt-z-pidprohramamy": "13-functions-project", "vikno-tkinter": "14-first-window", "knopky-polia-tkinter": "15-buttons-and-entry", "podii-tkinter": "16-events", "messagebox-python": "17-message-boxes", "praktychna-tkinter": "18-windows-project", "canvas-tkinter": "19-canvas", "pidsumkovyi-proiekt-python": "20-final-project"}};
+  var p=/^\/learn-python-7\/([a-z]+)(?:\/([a-z0-9-]*)(?:\.html)?)?$/i.exec(location.pathname),d=p&&DIR[p[1]];
+  if(d)location.replace('/learn-python-7/'+d+'/'+(!p[2]||p[2]==='index'?'':MOVED[d][p[2]]||'')+location.search+location.hash);
+})();
+</script>
+<style>:root{color-scheme:light dark}body{margin:0;min-height:100vh;display:grid;place-content:center;gap:18px;padding:20px;text-align:center;font:18px/1.5 system-ui,sans-serif;background:#f4f5fa;color:#23242e}h1{margin:0;font-size:30px;line-height:1.2}a{justify-self:center;padding:12px 24px;border-radius:12px;background:#4f6cc4;color:#fff;font-weight:700;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#1b1d23;color:#e6e7ef}}</style>
+</head>
+<body><h1>Такої сторінки немає</h1><a href="/learn-python-7/lesson/">Усі уроки</a></body>
+</html>

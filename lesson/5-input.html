@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Команда input() у Python: введення даних — Python, 7 клас</title>
 <meta name="description" content="Команда input() у Python: введення даних: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 7 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/uroky/input-u-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/lesson/5-input">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Команда input() у Python: введення даних — Python, 7 клас">
 <meta property="og:description" content="Команда input() у Python: введення даних: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 7 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/uroky/input-u-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/lesson/5-input">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-7/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Команда input() у Python: введення даних","description":"Команда input() у Python: введення даних: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/uroky/input-u-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/uroky/"},{"@type":"ListItem","position":3,"name":"Команда input() у Python: введення даних","item":"https://whyuxavier.github.io/learn-python-7/uroky/input-u-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Команда input() у Python: введення даних","description":"Команда input() у Python: введення даних: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 5 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/lesson/5-input","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/lesson/"},{"@type":"ListItem","position":3,"name":"Команда input() у Python: введення даних","item":"https://whyuxavier.github.io/learn-python-7/lesson/5-input"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 7 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -70,8 +70,8 @@ print(&quot;За тиждень вийде:&quot;, liters * 7, &quot;л&quot;)</
 <li>Ввести дробове число з комою (1,5) — <code>float()</code> розуміє лише крапку (1.5).</li>
 <li><code>int(input)</code> без дужок після input — функцію не викликано.</li>
 <li>Забута дужка в кінці: <code>int(input("Вік: ")</code> — у кожної відкритої дужки має бути пара.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Кінотеатр просить програму для каси: касир вводить ім'я покупця, кількість квитків і ціну, а програма каже, скільки треба сплатити. Дані щоразу інші — тому їх треба вводити під час роботи програми.</p><a class="btn" href="../#urok-5">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="typy-danykh-python.html" rel="prev">← Типи даних у Python: int, float, str, bool</a><a href="f-riadky-python.html" rel="next">f-рядки, sep і end у Python: форматоване виведення →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Кінотеатр просить програму для каси: касир вводить ім'я покупця, кількість квитків і ціну, а програма каже, скільки треба сплатити. Дані щоразу інші — тому їх треба вводити під час роботи програми.</p><a class="btn" href="../#lesson-5-input">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="4-data-types" rel="prev">← Типи даних у Python: int, float, str, bool</a><a href="6-f-strings" rel="next">f-рядки, sep і end у Python: форматоване виведення →</a></nav>
 </main>
 </div></body>
 </html>

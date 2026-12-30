@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Полотно Canvas у tkinter: малюємо фігури — Python, 7 клас</title>
 <meta name="description" content="Полотно Canvas у tkinter: малюємо фігури: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 19 безкоштовного курсу «Python з нуля», 7 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/uroky/canvas-tkinter.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/lesson/19-canvas">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Полотно Canvas у tkinter: малюємо фігури — Python, 7 клас">
 <meta property="og:description" content="Полотно Canvas у tkinter: малюємо фігури: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 19 безкоштовного курсу «Python з нуля», 7 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/uroky/canvas-tkinter.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/lesson/19-canvas">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-7/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Полотно Canvas у tkinter: малюємо фігури","description":"Полотно Canvas у tkinter: малюємо фігури: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 19 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/uroky/canvas-tkinter.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/uroky/"},{"@type":"ListItem","position":3,"name":"Полотно Canvas у tkinter: малюємо фігури","item":"https://whyuxavier.github.io/learn-python-7/uroky/canvas-tkinter.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Полотно Canvas у tkinter: малюємо фігури","description":"Полотно Canvas у tkinter: малюємо фігури: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 19 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/lesson/19-canvas","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/lesson/"},{"@type":"ListItem","position":3,"name":"Полотно Canvas у tkinter: малюємо фігури","item":"https://whyuxavier.github.io/learn-python-7/lesson/19-canvas"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 7 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -98,8 +98,8 @@ root.mainloop()</code></pre>
 <li>Забути <code>c.pack()</code> — полотна не видно.</li>
 <li>Писати <code>create_rectangle(x, y, ширина, висота)</code> — потрібні координати двох кутів, а не розміри.</li>
 <li>Малювати фон останнім — він закриє всі фігури.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Художник малює на полотні пензлем, а програма — командами з координатами. Намалюємо на віконному полотні будиночок: з дахом, вікном, сонцем і травою.</p><a class="btn" href="../#urok-19">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="praktychna-tkinter.html" rel="prev">← Практична робота: проєкт з вікнами tkinter</a><a href="pidsumkovyi-proiekt-python.html" rel="next">Підсумковий проєкт з Python: малюнок, підпрограми й події →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Художник малює на полотні пензлем, а програма — командами з координатами. Намалюємо на віконному полотні будиночок: з дахом, вікном, сонцем і травою.</p><a class="btn" href="../#lesson-19-canvas">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="18-windows-project" rel="prev">← Практична робота: проєкт з вікнами tkinter</a><a href="20-final-project" rel="next">Підсумковий проєкт з Python: малюнок, підпрограми й події →</a></nav>
 </main>
 </div></body>
 </html>

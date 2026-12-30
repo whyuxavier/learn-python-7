@@ -4,6 +4,8 @@
    T   — автотести: програма учня запускається з даними i, у виведенні шукаються o (і не має бути n);
    au  — правила автоперевірки вимог ok (у тому ж порядку): RegExp — шаблон у коді, '@' — усі тести, '?' — «Перевір себе»;
    sol — зразок розв'язку (з'являється після виконання), ch — додаткові завдання. */
+/* назви уроків в адресах, англійською: lesson/2-print і #lesson-2-print; порядок — як у LESSONS */
+const SLUGS=["what-is-a-program", "idle", "print", "variables", "data-types", "input", "f-strings", "arithmetic", "true-false", "if-else", "elif", "functions", "parameters-and-return", "functions-project", "first-window", "buttons-and-entry", "events", "message-boxes", "windows-project", "canvas", "final-project"];
 const COURSE={g:7,key:'lpy7:',url:'https://whyuxavier.github.io/learn-python-7/',
  other:{g:8,url:'../learn-python-8/'},next:{g:8,url:'../learn-python-8/'},links:{8:'../learn-python-8/',9:'../learn-python-9/'},
  title:'Python з нуля',zero:true,ver:2,qAt:-1,

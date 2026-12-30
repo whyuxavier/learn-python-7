@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Команда print() у Python: виведення даних і коментарі — Python, 7 клас</title>
 <meta name="description" content="Команда print() у Python: виведення даних і коментарі: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 2 безкоштовного курсу «Python з нуля», 7 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/uroky/print-u-python.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/lesson/2-print">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Команда print() у Python: виведення даних і коментарі — Python, 7 клас">
 <meta property="og:description" content="Команда print() у Python: виведення даних і коментарі: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 2 безкоштовного курсу «Python з нуля», 7 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/uroky/print-u-python.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/lesson/2-print">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-7/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Команда print() у Python: виведення даних і коментарі","description":"Команда print() у Python: виведення даних і коментарі: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 2 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/uroky/print-u-python.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/uroky/"},{"@type":"ListItem","position":3,"name":"Команда print() у Python: виведення даних і коментарі","item":"https://whyuxavier.github.io/learn-python-7/uroky/print-u-python.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Команда print() у Python: виведення даних і коментарі","description":"Команда print() у Python: виведення даних і коментарі: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 2 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/lesson/2-print","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/lesson/"},{"@type":"ListItem","position":3,"name":"Команда print() у Python: виведення даних і коментарі","item":"https://whyuxavier.github.io/learn-python-7/lesson/2-print"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 7 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -78,8 +78,8 @@ print(&quot;До канікул&quot;, 12, &quot;днів!&quot;)</code></pre>
 <li>Апостроф усередині одинарних лапок: <code>'п'ятниця'</code>. Бери подвійні.</li>
 <li>Зайвий пробіл на початку рядка — Python повідомить про «зайвий відступ».</li>
 <li>Склеювання тексту й числа через <code>+</code>: <code>"Клас " + 7</code> — помилка. Використай кому: <code>print("Клас", 7)</code>.</li></ul>
-<section class="go"><h2>Завдання</h2><p>Учнівська рада просить зробити оголошення для екрана в холі школи. Воно має бути охайним: у рамці, з назвою події, датою й місцем.</p><a class="btn" href="../#urok-2">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="idle-python.html" rel="prev">← Середовище IDLE для Python: оболонка і редактор коду</a><a href="zminni-u-python.html" rel="next">Змінні в Python і присвоєння →</a></nav>
+<section class="go"><h2>Завдання</h2><p>Учнівська рада просить зробити оголошення для екрана в холі школи. Воно має бути охайним: у рамці, з назвою події, датою й місцем.</p><a class="btn" href="../#lesson-2-print">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="1-idle" rel="prev">← Середовище IDLE для Python: оболонка і редактор коду</a><a href="3-variables" rel="next">Змінні в Python і присвоєння →</a></nav>
 </main>
 </div></body>
 </html>

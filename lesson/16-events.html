@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Події та обробники подій у tkinter — Python, 7 клас</title>
 <meta name="description" content="Події та обробники подій у tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 16 безкоштовного курсу «Python з нуля», 7 клас.">
-<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/uroky/podii-tkinter.html">
+<link rel="canonical" href="https://whyuxavier.github.io/learn-python-7/lesson/16-events">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="uk_UA">
 <meta property="og:title" content="Події та обробники подій у tkinter — Python, 7 клас">
 <meta property="og:description" content="Події та обробники подій у tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 16 безкоштовного курсу «Python з нуля», 7 клас.">
-<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/uroky/podii-tkinter.html">
+<meta property="og:url" content="https://whyuxavier.github.io/learn-python-7/lesson/16-events">
 <meta property="og:site_name" content="ІТ-Майстерня">
 <meta property="og:image" content="https://whyuxavier.github.io/learn-python-7/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -36,7 +36,7 @@ table{border-collapse:collapse;margin:14px 0;width:100%;font-size:16px}th,td{bor
 .pn{display:flex;justify-content:space-between;gap:20px;margin:26px 0 48px}.pn a:last-child{text-align:right;margin-left:auto}
 ol.l{padding:0;margin:20px 0 34px;list-style:none}ol.l li{border-top:1px solid var(--bd)}ol.l a{display:flex;gap:14px;padding:11px 4px;color:var(--tx);text-decoration:none}ol.l a:hover{color:var(--ac)}ol.l b{color:var(--ac);min-width:1.6em}
 @media(max-width:520px){body{font-size:16px}.gd{grid-template-columns:1fr}.gd svg{max-width:190px}}</style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Події та обробники подій у tkinter","description":"Події та обробники подій у tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 16 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/uroky/podii-tkinter.html","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/uroky/"},{"@type":"ListItem","position":3,"name":"Події та обробники подій у tkinter","item":"https://whyuxavier.github.io/learn-python-7/uroky/podii-tkinter.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"Події та обробники подій у tkinter","description":"Події та обробники подій у tkinter: пояснення українською, приклади коду, часті помилки і практичне завдання. Урок 16 безкоштовного курсу «Python з нуля», 7 клас.","url":"https://whyuxavier.github.io/learn-python-7/lesson/16-events","inLanguage":"uk","isAccessibleForFree":true,"learningResourceType":"Урок","author":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"},"isPartOf":{"@type":"Course","name":"Python з нуля · 7 клас","url":"https://whyuxavier.github.io/learn-python-7/","description":"Теорія всіх уроків Python для 7 класу українською: пояснення, приклади коду й часті помилки.","provider":{"@type":"Person","name":"Олександр Мрочко","url":"https://github.com/whyuxavier"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Python з нуля · 7 клас","item":"https://whyuxavier.github.io/learn-python-7/"},{"@type":"ListItem","position":2,"name":"Усі уроки","item":"https://whyuxavier.github.io/learn-python-7/lesson/"},{"@type":"ListItem","position":3,"name":"Події та обробники подій у tkinter","item":"https://whyuxavier.github.io/learn-python-7/lesson/16-events"}]}]}</script>
 </head>
 <body><div class="w">
 <header class="top"><a class="b" href="../">Python з нуля · 7 клас</a><a href="./">Усі уроки</a><a href="../">Відкрити курс</a></header>
@@ -110,8 +110,8 @@ root.mainloop()</code></pre>
 <li>Помилка в назві події: <code>"Button-1"</code> без кутових дужок або <code>"&lt;button-1&gt;"</code> з малої літери.</li>
 <li>Дужки після назви обробника: <code>bind("&lt;Return&gt;", go())</code>.</li>
 <li>Без <code>global</code> функція не може змінити лічильник з основної програми — буде помилка.</li></ul>
-<section class="go"><h2>Завдання</h2><p>У грі-клікері кожне клацання — це подія, на яку програма відповідає: додає очки, змінює колір. Навчимо програму реагувати на мишу й клавіатуру.</p><a class="btn" href="../#urok-16">Відкрити завдання</a></section>
-<nav class="pn" aria-label="Сусідні уроки"><a href="knopky-polia-tkinter.html" rel="prev">← Кнопки й поля введення tkinter: Button і Entry</a><a href="messagebox-python.html" rel="next">Вікна повідомлень у Python: messagebox →</a></nav>
+<section class="go"><h2>Завдання</h2><p>У грі-клікері кожне клацання — це подія, на яку програма відповідає: додає очки, змінює колір. Навчимо програму реагувати на мишу й клавіатуру.</p><a class="btn" href="../#lesson-16-events">Відкрити завдання</a></section>
+<nav class="pn" aria-label="Сусідні уроки"><a href="15-buttons-and-entry" rel="prev">← Кнопки й поля введення tkinter: Button і Entry</a><a href="17-message-boxes" rel="next">Вікна повідомлень у Python: messagebox →</a></nav>
 </main>
 </div></body>
 </html>

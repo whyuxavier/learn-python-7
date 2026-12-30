@@ -470,7 +470,7 @@ $('#copy').onclick=()=>copyText(ta.value).then(()=>toast('Код скопійо�
 /* завантаження поточного файлу як .py: 8-urok-1.py (або 8-urok-1-game.py, якщо файлів кілька) */
 $('#dl').onclick=()=>{
  const f=files[file]?files[file][0]:'main.py';
- const base=COURSE.g+'-'+LH(cur).slice(1);
+ const base=COURSE.g+'-urok-'+numIn(cur);
  let name=base+'.py';
  if(files.length>1)name=base+'-'+f.replace(/\.py$/i,'')+'.py';
  const u=URL.createObjectURL(new Blob([ta.value],{type:'text/x-python;charset=utf-8'})),a=document.createElement('a');
@@ -1590,10 +1590,10 @@ const STI={
  paint:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4c0-4.7-4-8.5-9-8.5z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg>',
  str:'<svg viewBox="0 0 24 24"><path d="M4 18l4.5-12L13 18M5.7 14h5.6M15 13.5a2.5 2.5 0 1 1 5 0V18M20 15.5c-3.5 0-5 .4-5 1.6S16 18.6 17.5 18c1.4-.6 2.5-1.5 2.5-2.5"/></svg>'
 };
-/* окреме посилання на кожен урок: …/#urok-1; старі адреси #8-urok-N і #9-urok-N теж працюють */
-const LH=i=>'#urok-'+numIn(i);
-const hashLesson=()=>{const m=/^#(?:([789])-)?urok-(\d+)$/.exec(location.hash);if(!m)return -1;const n=+m[2];
- if(m[1]&&+m[1]!==COURSE.g){location.replace(((COURSE.links||{})[m[1]]||COURSE.other.url)+'#urok-'+n);return -2}
+/* окреме посилання на кожен урок: …/#lesson-2-print (назви — SLUGS у lessons.js); старі #urok-N і #8-urok-N теж працюють */
+const LH=i=>'#lesson-'+numIn(i)+(SLUGS[i]?'-'+SLUGS[i]:'');
+const hashLesson=()=>{const m=/^#(?:([789])-)?(?:lesson|urok)-(\d+)(?:-[a-z0-9-]*)?$/.exec(location.hash);if(!m)return -1;const n=+m[2];
+ if(m[1]&&+m[1]!==COURSE.g){location.replace(((COURSE.links||{})[m[1]]||COURSE.other.url)+'#lesson-'+n);return -2}
  const i=COURSE.zero?n:n-1;return i>=0&&i<N?i:-2};
 const isExam=()=>location.hash==='#test';
 const isCourse=()=>!isExam()&&(location.hash==='#course'||hashLesson()!==-1);
