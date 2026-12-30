@@ -1565,8 +1565,16 @@ function renderHome(){
   const dn=ids.filter(i=>done.includes(i)).length;
   return '<div class="card stg'+(dn===ids.length?' full':'')+'"><div class="sth"><span class="sti">'+(STI[ic]||STI.start)+'</span><div class="stn"><b>'+esc(t)+'</b>'+
    '<div class="stb"><i style="width:'+Math.round(dn/ids.length*100)+'%"></i></div></div></div><div class="stl">'+
-   ids.map(i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:numIn(i))+'</b><span>'+esc(LESSONS[i].s||LESSONS[i].t)+'</span>'+'</button>').join('')+'</div>'+CHECKS.filter(c=>c.at>=a&&c.at<=z).map(c=>'<a class="stck" href="'+c.u+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.t)+'">'+CHKI+'<span>Перевір себе</span>'+GO+'</a>').join('')+'</div>';
- }).join('');
+   ids.map(i=>'<button class="ml'+(done.includes(i)?' d':'')+(i===nx?' nx':'')+'" data-i="'+i+'"><b>'+(done.includes(i)?CHECK:numIn(i))+'</b><span>'+esc(LESSONS[i].s||LESSONS[i].t)+'</span>'+'</button>').join('')+'</div>'+'</div>';
+ }).join('')+chkCol(st);
+}
+/* остання колонка головної: тести «Перевір себе» за темами (назва — з розділу курсу) */
+function chkCol(st){
+ if(!CHECKS.length)return '';
+ const name=c=>{const s=st.find(x=>c.at>=x[2]&&c.at<=x[3]);return s&&s[1]!=='start'?s[0]:c.t.split(':')[0]};
+ const res=CHECKS.map(chkStars);
+ return '<div class="card stg stk"><div class="sth"><span class="sti">'+CHKI+'</span><div class="stn"><b>Перевір себе</b><div class="stb"><i style="width:'+Math.round(res.filter(Boolean).length/CHECKS.length*100)+'%"></i></div></div></div><div class="stl">'+
+  CHECKS.map((c,i)=>'<a class="stck" href="'+c.u+'" target="_blank" rel="noopener noreferrer" title="'+esc(c.t)+'"><span>'+esc(name(c))+(res[i]?'<small>'+res[i]+' зірок</small>':'')+'</span>'+GO+'</a>').join('')+'</div></div>';
 }
 const STI={
  start:'<svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>',
