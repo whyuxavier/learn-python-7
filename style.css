@@ -378,9 +378,7 @@ body:not(.home) header,body:not(.home) aside,body:not(.home) .card{backdrop-filt
 .rzh::after{content:"";position:absolute;top:4px;left:50%;width:48px;height:4px;margin-left:-24px;border-radius:4px;background:var(--bd)}
 .rzh:hover::after,.rzh:focus-visible::after,.dragy .rzh::after{background:var(--ac)}.rzh:focus-visible{outline:0}
 body.dragy{user-select:none;cursor:row-resize}.dragy iframe{pointer-events:none}
-.ws.sized #p-ed{flex:0 1 var(--er)}.ws.sized #p-out{flex:1 1 0;min-height:120px}
 .ws:has(.pane.shut) .rzh{visibility:hidden}.ws:has(.pane.shut) #p-ed{flex:1}
-@media(max-width:1100px){.rzh{height:20px}.rzh::after{top:8px}.ws.sized #p-ed,.ws.sized #p-out{flex:none}.ws.sizedm .ed{height:var(--eh)}}
 
 .promo.nx{margin-top:0}
 
@@ -695,3 +693,40 @@ body.exam #examv{display:block}
 @media(min-width:1001px) and (max-width:1320px){#mods.cols:has(.stg:nth-child(7)){grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr))}}
 .stck{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--sf2);color:var(--tx);font-size:13.5px;text-decoration:none;line-height:1.3;transition:border-color .2s}
 .stck:hover{border-color:var(--c)}.stck svg{width:14px;height:14px;flex:none;color:var(--mu)}.stck span{flex:1;min-width:0}.stck small{display:block;font-size:12px;color:var(--mu)}
+
+/* ---------- розкладка уроку: код ліворуч, праворуч завдання й результат (як у learn-web) ---------- */
+main{grid-template-columns:var(--cw,minmax(0,1.05fr)) 10px minmax(0,1fr)}
+main>#p-ed{min-height:0}.mt{display:none}
+.lh{margin:0}#lhn .nav{display:flex;gap:8px;margin:0;padding:0;flex-wrap:nowrap}#lhn .btn{min-height:38px}#lhn .ib{width:42px;min-width:42px;min-height:38px}
+#p-out .ph{flex-wrap:nowrap}#run2,#stop2{display:none}
+#run2,#stop2{width:44px;min-width:44px;padding:0;justify-content:center}
+.outfull #run2:not([hidden]),.outfull #stop2:not([hidden]){display:inline-flex}
+.outfull #p-out{position:fixed;inset:0;z-index:58;border-radius:0;border:0;background:var(--bg);height:auto!important;max-height:none;display:flex!important}
+@media(min-width:1101px){
+ #t-tk{display:none}.lh{padding:6px 8px;border-radius:14px}
+ #lw{flex:0 1 auto;max-height:60%;gap:8px;border-radius:16px}
+ .ws.sized #lw{flex:0 0 var(--tr);max-height:none}
+ #lesson .lp{gap:8px}
+ .ws #p-out{flex:1 1 0;min-height:200px}.ws.sized #p-out{min-height:120px}
+ #p-th.book{width:var(--bk-w,640px)}
+}
+@media(max-width:1100px){
+ body:not(.home) .app{height:100dvh;min-height:0;grid-template-rows:56px minmax(0,1fr) 60px}
+ body:not(.home) main{display:flex;flex-direction:column;padding:12px;min-height:0;overflow:hidden}
+ body:not(.home) .ws{display:contents}
+ .rzh{display:none}.lh{top:0}#t-tk{display:none}
+ body:not(.home) #lw{flex:1;overflow:auto;min-height:0}
+ body:not(.home) .pane{flex:1;min-height:0}
+ body:not(.home) .ed,body:not(.home) .out{height:auto;flex:1;min-height:0}
+ body[data-mt=tk] .pane,body[data-mt=ed] #lw,body[data-mt=ed] #p-out,body[data-mt=out] #lw,body[data-mt=out] #p-ed{display:none}
+ body:not(.home) .mt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:6px 10px;grid-column:1;background:var(--sfs);border-top:1px solid var(--bd);z-index:20}
+ .mt button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:12px;background:none;color:var(--mu);font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+ .mt svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+ .mt button[aria-pressed=true]{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--ac)}
+ #outF{display:none}#run2:not([hidden]),#stop2:not([hidden]){display:inline-flex}
+ #p-out .ph h3{display:block}
+ body:not(.home) #toast{bottom:74px}
+}
+@media(max-width:520px){.card.lh{padding:8px;gap:6px;flex-wrap:wrap}.lt .tab{padding:5px 12px}#lhn .nav{gap:6px}#lhn .btn:not(.ib){padding:0 9px}#lhn .ib{width:40px;min-width:40px}}
+.thb{text-decoration:none}
+.mc .btn.thb{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;min-height:44px;padding:10px 20px;font-weight:600;border-color:transparent;background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}.mc .btn.thb:hover{border-color:var(--ac)}.thb svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}

@@ -543,7 +543,7 @@ function showError(o){
  d.innerHTML='<b>'+esc(where+o.title)+'</b>'+(o.hint?'<span class="h">'+esc(o.hint)+'</span>':'')+(o.raw?'<code>'+esc(o.raw)+'</code>':'');
  if(!o.stop&&fxPending(cur))d.insertAdjacentHTML('beforeend','<span class="h fxh">Це навмисна помилка в заготовці. Виправ її й запусти знову.</span>');
  if(o.line){
-  const go=()=>{const fi=files.findIndex(f=>f[0]===o.file);if(fi>=0&&fi!==file){file=fi;loadEditor()}
+  const go=()=>{setMt('ed');setOf(false);const fi=files.findIndex(f=>f[0]===o.file);if(fi>=0&&fi!==file){file=fi;loadEditor()}
    setErr(o.line);const ls=ta.value.split('\n');let p=0;for(let i=0;i<o.line-1&&i<ls.length;i++)p+=ls[i].length+1;
    ta.scrollTop=Math.max(0,(o.line-4)*21);sync();
    if(!matchMedia('(max-width:1100px)').matches){ta.focus({preventScroll:true});ta.setSelectionRange(p,p)}};
@@ -595,7 +595,7 @@ function loadPy(){
 const R={running:false,sleepT:0,sleepR:null,
  ui(){
   const alive=this.running||TK.alive()||TT.alive();
-  $('#stop').hidden=!alive;
+  $('#stop').hidden=$('#stop2').hidden=!alive;$('#run2').hidden=alive||!!L().pgz;
  }
 };
 async function runCode(src){
@@ -604,7 +604,7 @@ async function runCode(src){
  const fl=src?[['main.py',src]]:files.map(f=>[f[0],f[1]]);
  CON.clear();TK.reset();TT.reset();setErr(0);LP.queue=[];LP.stop=false;
  R.running=true;R.ui();$('#run').disabled=true;
- if(matchMedia('(max-width:1100px)').matches&&!src)$('#p-out').scrollIntoView({block:'nearest',behavior:'smooth'});
+ setMt('out');
  let wait=null;
  if(!py){wait=CON.sys('<span class="spin"></span>Завантаження Python…')}
  try{
@@ -636,7 +636,7 @@ function stopCode(){
  R.ui();
 }
 $('#run').onclick=()=>runCode();
-$('#stop').onclick=stopCode;
+$('#stop').onclick=$('#stop2').onclick=stopCode;$('#run2').onclick=()=>runCode();
 /* ---------- рендер вікон tkinter ---------- */
 const SVGNS='http://www.w3.org/2000/svg';
 const winsEl=$('#wins');
@@ -1379,7 +1379,7 @@ function fixHTML(l){
 const BUGI='<svg viewBox="0 0 24 24"><path d="M9 6.5a3 3 0 0 1 6 0"/><rect x="7" y="7.5" width="10" height="12.5" rx="5"/><path d="M12 9v10M7 11H4M7 15H3.5M8 19l-2 2M17 11h3M17 15h3.5M16 19l2 2"/></svg>';
 /* плашка над редактором: у заготовці навмисно є помилки */
 function fxBanner(){const b=$('#fxb');if(!b)return;const on=fxPending(cur);b.hidden=!on;
- if(on){const n=L().fix.n;b.innerHTML=BUGI+'<span><b>У цьому коді навмисно є '+nBug(n)+'.</b> Знайди й виправ '+(n===1?'її':'їх')+' — підказки на вкладці «Завдання».</span>';b.onclick=()=>setTab('tk')}}
+ if(on){const n=L().fix.n;b.innerHTML=BUGI+'<span><b>У цьому коді навмисно є '+nBug(n)+'.</b> Знайди й виправ '+(n===1?'її':'їх')+' — підказки в завданні.</span>';b.onclick=()=>{setTab('tk');setMt('tk')}}}
 let fixing=false;
 async function fixCheck(quiet){
  const l=L(),f=l.fix;if(!f||fixing||!fxPending(cur))return;
@@ -1414,7 +1414,9 @@ function hintsHTML(l){
  if(!a.length)return bl;
  return '<div class="hints">'+a.map((h,i)=>'<details><summary>Підказка '+(i+1)+'</summary>'+h[1]+'</details>').join('')+'</div>'+bl;
 }
+const NB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',NF='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>',NH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-6h4v6"/></svg>';
 function renderLesson(){
+ $('#lhn').textContent='';
  const l=L(),d=done.includes(cur);
  $('#lesson').innerHTML=
  '<div class="lp book" id="p-th" role="dialog" aria-label="Теорія уроку">'+
@@ -1439,15 +1441,16 @@ function renderLesson(){
  ((cur===(COURSE.qAt!=null?COURSE.qAt:15)||cur===N-1)?QUESTS.filter(q=>q.m===COURSE.g-8||q.m==null).map(q=>qcard(q)).join(''):'')+
  (cur===N-1&&COURSE.next?'<a class="card promo nx" href="'+COURSE.next.url+'"><span class="pt"><small>Курс '+COURSE.g+' класу пройдено</small><b>Продовжити: '+COURSE.next.g+' клас</b></span><span class="btn pr pgo">Далі<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>':'')+
  (cur===N-1?$('#promo').outerHTML.replace(' id="promo"','').replace('card promo','card promo sm'):'')+
- '<div class="nav"><button class="btn" id="prev"'+(cur?'':' disabled')+'>← Назад</button><span class="sp"></span>'+
+ '<div class="nav"><button class="btn ib" id="prev" aria-label="Попередній урок" title="Попередній урок"'+(cur?'':' disabled')+'>'+NB+'</button>'+
  '<button class="btn'+(d?' done':'')+'" id="mark" aria-pressed="'+d+'">'+(d?CHECK+'Виконано':'Завершити')+'</button>'+
- '<button class="btn pr" id="next">'+(cur===N-1?'На головну →':'Далі →')+'</button></div></div>';
+ '<button class="btn pr ib" id="next" aria-label="'+(cur===N-1?'На головну':'Наступний урок')+'" title="'+(cur===N-1?'На головну':'Наступний урок')+'">'+(cur===N-1?NH:NF)+'</button></div></div>';
+ $('#lhn').append($('#lesson .nav')); // кнопки уроку — у шапці, щоб завжди були на видноті
  setTab('tk',true);
  $('#toTask').onclick=()=>setTab('tk');$('#bkX').onclick=()=>setTab('tk');
  document.querySelectorAll('#lesson [data-book]').forEach(a=>a.onclick=e=>{e.preventDefault();openBook(a.dataset.book)});fixBind();fxBanner();
  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>cur===N-1?showHome():go(cur+1);
  $('#mark').onclick=()=>{done=done.includes(cur)?done.filter(x=>x!==cur):done.concat(cur);store.set('done',done);renderNav();renderLesson();toast(done.includes(cur)?'Урок завершено':'Позначку знято')};
- document.querySelectorAll('#p-th [data-run]').forEach(b=>b.onclick=()=>runCode(EXS(l)[+b.dataset.run].c));
+ document.querySelectorAll('#p-th [data-run]').forEach(b=>b.onclick=()=>{setTab('tk');setMt('out');runCode(EXS(l)[+b.dataset.run].c)});
  document.querySelectorAll('#p-th [data-cp]').forEach(b=>b.onclick=()=>copyText(EXS(l)[+b.dataset.cp].c).then(()=>toast('Приклад скопійовано'),()=>toast('Не вдалося скопіювати')));
  chkAll=false;evalChecks(false);
  quizBind(l);shellBind();hintsBind();renderTests();
@@ -1457,7 +1460,7 @@ function renderLesson(){
 }
 function pgzUI(l){
  const pg=!!l.pgz;
- $('#run').hidden=pg;$('#out').hidden=pg;$('#pgz').hidden=!pg;
+ $('#run').hidden=pg;$('#run2').hidden=pg;$('#out').hidden=pg;$('#pgz').hidden=!pg;
  $('#outT').textContent=pg?'Як запустити':'Результат';
  if(pg)$('#pgz').innerHTML=PGZ_STEPS;
 }
@@ -1467,7 +1470,7 @@ function go(i){
  cur=i;store.set('cur',i);file=0;files=getFiles(i);
  renderNav();renderLesson();loadEditor();
  CON.clear();TK.reset();TT.reset();R.ui();
- closeMenu();window.scrollTo(0,0);syncHash();
+ closeMenu();window.scrollTo(0,0);$('#lw').scrollTop=0;setMt('tk');setOf(false);syncHash();
 }
 $('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b)return;if(!b.dataset.home)hideSide();if(b.dataset.home==='test'){closeMenu();location.hash='test';return}if(b.dataset.home){closeMenu();showHome();if(b.dataset.home==='quests'){$('#qdet').open=true;openInfo()}}else go(+b.dataset.i)};
 
@@ -1475,10 +1478,14 @@ $('#nav').onclick=e=>{const b=e.target.closest('.li');if(!b)return;if(!b.dataset
 /* «Завдання» — основний вміст уроку; «Теорія» — книжечка, що відкривається панеллю збоку */
 const BOOKI='<svg class="bki" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2z"/><path d="M20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2z"/></svg>';
 let ltab='tk';
+function setMt(t){document.body.dataset.mt=t;document.querySelectorAll('#mtb button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));
+ if(t==='ed')sync();if(t==='out')requestAnimationFrame(fitAll)}
+/* результат на весь екран */
+function setOf(on){document.body.classList.toggle('outfull',on);const b=$('#outF');b.setAttribute('aria-pressed',on);b.title=on?'Звичайний розмір (Esc)':'Результат на весь екран';b.setAttribute('aria-label',b.title);requestAnimationFrame(fitAll)}
 function setTab(t,fresh){
  ltab=t;const open=t==='th';
  const hd=document.querySelector('header');document.documentElement.style.setProperty('--bk-top',(hd?Math.max(0,hd.getBoundingClientRect().bottom):64)+'px');
- document.body.classList.toggle('bookon',open);
+ document.body.classList.toggle('bookon',open);if(open)document.documentElement.style.setProperty('--bk-w',Math.max(440,innerWidth-$('.ws').getBoundingClientRect().left+8)+'px');
  const th=$('#p-th'),tk=$('#p-tk');if(tk)tk.hidden=false;if(th)th.hidden=!open;
  const bt=$('#t-th'),tt=$('#t-tk');
  if(tt){tt.setAttribute('aria-selected','true');tt.tabIndex=0;tt.innerHTML='Завдання'+(done.includes(cur)?'<i aria-label="виконано"></i>':'')}
@@ -1634,7 +1641,7 @@ $('#fsz').onclick=e=>{const b=e.target.closest('button');if(b)setFs(b.dataset.v)
 function closeMenu(){$('#side').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 /* після вибору уроку меню ховається й на ПК; відкрити знову — кнопкою ☰ */
 function hideSide(){if(!matchMedia('(max-width:1100px)').matches&&!ui.side){ui.side=true;store.set('ui',ui);applyUI();$('#menu').setAttribute('aria-expanded','false')}}
-const ui=store.get('ui',{});
+const ui=store.get('ui',{});if(ui.side===undefined)ui.side=true; // меню уроків відкривається кнопкою ☰
 function applyUI(){
  [['lw','lw'],['ed','p-ed'],['out','p-out']].forEach(([k,id])=>{
   $('#'+id).classList.remove('shut');
@@ -1653,31 +1660,24 @@ function openInfo(){modal.hidden=false;$('#mclose').focus()}
 function closeInfo(){modal.hidden=true;$('#info').focus()}
 $('#qlist').addEventListener('click',e=>{if(e.target.closest('a'))modal.hidden=true});
 const rz=$('#rz'),mainEl=$('main');
-function setLc(w){const m=mainEl.getBoundingClientRect().width-32-10-12-360;w=Math.max(280,Math.min(w,m));mainEl.style.setProperty('--lc',w+'px');ui.lc=w}
-rz.onpointerdown=e=>{
- rz.setPointerCapture(e.pointerId);document.body.classList.add('drag');
- const mv=ev=>setLc(ev.clientX-mainEl.getBoundingClientRect().left-19);
- const up=()=>{rz.removeEventListener('pointermove',mv);rz.removeEventListener('pointerup',up);document.body.classList.remove('drag');store.set('ui',ui);fitAll()};
- rz.addEventListener('pointermove',mv);rz.addEventListener('pointerup',up);
-};
-rz.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setLc($('#lw').getBoundingClientRect().width+(e.key==='ArrowRight'?24:-24));store.set('ui',ui)}};
-rz.ondblclick=()=>{mainEl.style.removeProperty('--lc');delete ui.lc;store.set('ui',ui)};
-/* ---------- повзунок висоти: редактор ↔ результат ---------- */
-const rzh=$('#rzh'),wsEl=$('.ws'),mob=()=>matchMedia('(max-width:1100px)').matches;
-function setEr(r){r=Math.max(.15,Math.min(.85,r));wsEl.style.setProperty('--er',(r*100).toFixed(1)+'%');wsEl.classList.add('sized');ui.er=r;requestAnimationFrame(fitAll)}
-function setEh(h){h=Math.round(Math.max(160,Math.min(h,innerHeight*1.5)));wsEl.style.setProperty('--eh',h+'px');wsEl.classList.add('sizedm');ui.eh=h;requestAnimationFrame(fitAll)}
-const edH=()=>$('#p-ed .ed').getBoundingClientRect().height;
-rzh.onpointerdown=e=>{
- e.preventDefault();rzh.setPointerCapture(e.pointerId);document.body.classList.add('dragy');
- const y0=e.clientY,h0=edH(),r=wsEl.getBoundingClientRect(),p0=$('#p-ed').getBoundingClientRect().height;
- const mv=ev=>{if(mob())setEh(h0+ev.clientY-y0);else setEr((p0+ev.clientY-y0)/(r.height-12))};
- const up=()=>{rzh.removeEventListener('pointermove',mv);rzh.removeEventListener('pointerup',up);rzh.removeEventListener('pointercancel',up);document.body.classList.remove('dragy');store.set('ui',ui)};
- rzh.addEventListener('pointermove',mv);rzh.addEventListener('pointerup',up);rzh.addEventListener('pointercancel',up);
-};
-rzh.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();const d=e.key==='ArrowDown'?1:-1;
- if(mob())setEh(edH()+d*40);else setEr(($('#p-ed').getBoundingClientRect().height+d*40)/(wsEl.getBoundingClientRect().height-12));store.set('ui',ui)};
-rzh.ondblclick=()=>{wsEl.classList.remove('sized','sizedm');wsEl.style.removeProperty('--er');wsEl.style.removeProperty('--eh');delete ui.er;delete ui.eh;store.set('ui',ui);requestAnimationFrame(fitAll)};
-if(ui.er)setEr(ui.er);if(ui.eh)setEh(ui.eh);
+/* ширина коду (ліворуч) і висота завдання (праворуч); подвійний клік повертає звичайний розмір */
+function setCw(w){const m=mainEl.getBoundingClientRect().width-32-22-380;w=Math.max(320,Math.min(w,m));mainEl.style.setProperty('--cw',w+'px');ui.cw=w}
+const drag=(el,cls,mv0)=>{el.onpointerdown=e=>{e.preventDefault();el.setPointerCapture(e.pointerId);document.body.classList.add(cls);
+ const mv=mv0(e),up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up);el.removeEventListener('pointercancel',up);document.body.classList.remove(cls);store.set('ui',ui);fitAll()};
+ el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)}};
+drag(rz,'drag',()=>ev=>setCw(ev.clientX-mainEl.getBoundingClientRect().left-19));
+rz.onkeydown=e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();setCw($('#p-ed').getBoundingClientRect().width+(e.key==='ArrowRight'?24:-24));store.set('ui',ui)}};
+rz.ondblclick=()=>{mainEl.style.removeProperty('--cw');delete ui.cw;store.set('ui',ui)};
+const rzh=$('#rzh'),wsEl=$('.ws'),lwH=()=>$('#lw').getBoundingClientRect().height;
+function setTr(v){v=Math.max(.15,Math.min(.8,v));wsEl.style.setProperty('--tr',(v*100).toFixed(1)+'%');wsEl.classList.add('sized');ui.tr=v}
+drag(rzh,'dragy',e=>{const y0=e.clientY,h0=lwH();return ev=>setTr((h0+ev.clientY-y0)/wsEl.getBoundingClientRect().height)});
+rzh.onkeydown=e=>{if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();setTr((lwH()+(e.key==='ArrowDown'?40:-40))/wsEl.getBoundingClientRect().height);store.set('ui',ui)};
+rzh.ondblclick=()=>{wsEl.classList.remove('sized');wsEl.style.removeProperty('--tr');delete ui.tr;store.set('ui',ui)};
+if(ui.tr)setTr(ui.tr);
+/* телефон: внизу перемикач «Завдання · Код · Результат» */
+$('#mtb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(ltab==='th')setTab('tk');setMt(b.dataset.t)};
+$('#outF').onclick=()=>setOf(!document.body.classList.contains('outfull'));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('outfull')){setOf(false);$('#outF').focus()}});
 /* ---------- прогрес: файл і шкільний режим ---------- */
 $('#schB').hidden=!SCH;$('#schB').onclick=()=>openInfo();
 $('#schT').checked=SCH;
@@ -1799,6 +1799,7 @@ function reflHTML(r){
  return '<div class="card rfv"><h3 class="sub">Рефлексія учня</h3>'+(r.c?'<p><span>Складність:</span> <b class="lv'+r.c+'">'+C[r.c]+'</b></p>':'')+(r.h?'<p><span>Як упорався:</span> <b>'+H[r.h]+'</b></p>':'')+(r.t?'<blockquote>'+esc(r.t)+'</blockquote>':'')+'</div>';
 }
 function renderShared(){
+ $('#lhn').textContent='';setMt('tk');
  const l=LESSONS[shared.l],dt=shared.d?new Date(shared.d).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}):'';
  $('#lesson').innerHTML='<div class="card svh"><span class="meta">Робота учня</span><div class="who">'+esc(shared.n)+(shared.k?' <span class="kl">'+esc(shared.k)+'</span>':'')+'</div>'+(shared.s?'<div class="svs"><b>'+shared.s+'</b> з 12'+(shared.m&&shared.m.length?' · не виконано: '+shared.m.join(', '):' · усі вимоги виконано')+'</div>':'')+'<div class="meta">'+(shared.v!==(COURSE.ver||1)?'Попередня версія курсу':esc(l.t))+(dt?' · '+dt:'')+'</div>'+
  '<div class="acts"><button class="btn pr" id="svEd">Відкрити в редакторі</button><button class="btn" id="svX">Закрити перегляд</button></div></div>'+
@@ -1996,7 +1997,7 @@ function finishExam(){
  r.scrollIntoView({block:'start',behavior:'smooth'});
 }
 
-applyUI();if(ui.lc)setLc(ui.lc);
+applyUI();if(ui.cw)setCw(ui.cw);setMt('tk');
 files=getFiles(cur);renderNav();renderLesson();loadEditor();route();
 
 /* ---------- Офлайн-режим (PWA) ---------- */
